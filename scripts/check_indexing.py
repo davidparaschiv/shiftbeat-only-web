@@ -9,7 +9,6 @@ import urllib.request
 import urllib.robotparser
 import xml.etree.ElementTree as ET
 
-ORIGIN = 'https://shift-beat.com'
 NS = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
 
 
@@ -34,8 +33,9 @@ class Page(HTMLParser):
                                 for value in ('noindex', 'none'))
 
 
-def check_files(root):
-    require((root / 'CNAME').read_text().strip() == 'shift-beat.com', 'CNAME mismatch')
+def check_files(root, origin):
+    require((root / 'CNAME').read_text().strip() == urllib.parse.urlsplit(origin).hostname,
+            'CNAME mismatch')
     robots = (root / 'robots.txt').read_text(encoding='utf-8')
     directives = []
     for line in robots.splitlines():
@@ -47,7 +47,7 @@ def check_files(root):
                     f'Unsupported robots directive: {name}')
             directives.append((name.lower(), value.strip()))
     require(directives == [('user-agent', '*'), ('allow', '/'),
-                           ('sitemap', ORIGIN + '/sitemap.xml')], 'Unexpected crawler rules')
+                           ('sitemap', origin + '/sitemap.xml')], 'Unexpected crawler rules')
     crawler = urllib.robotparser.RobotFileParser()
     crawler.parse(robots.splitlines())
     sitemap = ET.parse(root / 'sitemap.xml').getroot()
@@ -65,49 +65,51 @@ def check_files(root):
         path = '/' + relative
         if source.name == 'index.html':
             path = path[:-len('index.html')]
-        url = ORIGIN + path
+        url = origin + path
         require(page.canonicals == [url], f'{source.name}: canonical mismatch')
         if not page.noindex:
             expected[url] = relative
     require(set(urls) == set(expected) and len(urls) == len(expected),
             'Sitemap must match all existing indexable pages, without duplicates')
-    for path in ['/', '/terms.html', '/styles.css', '/terms.css', '/app.js',
-                 '/favicon.png', '/assets/shiftbeat-icon.png', '/assets/social-card.png',
-                 '/product-bombu/', '/product-bombu/terms.html',
-                 '/product-bombu/styles.css', '/product-bombu/app.js',
-                 '/product-bombu/site-config.js', '/product-bombu/assets/bombu-workspace.png']:
-        require(crawler.can_fetch('Googlebot', ORIGIN + path), f'Crawler blocked: {path}')
+    resource_paths = [
+        '/' + resource.relative_to(root).as_posix()
+        for resource in sorted(root.glob('*')) + sorted((root / 'assets').rglob('*'))
+        if resource.is_file() and resource.suffix in ('.css', '.js', '.png', '.svg', '.webp')
+    ]
+    for url in [*urls, *(origin + path for path in resource_paths)]:
+        require(crawler.can_fetch('Googlebot', url), f'Crawler blocked: {url}')
     print(f'PASS local: robots rules, XML namespace, {len(urls)} canonical pages, public resources.')
     return expected
 
 
 def fetch(url, method):
-    request = urllib.request.Request(url, method=method, headers={'User-Agent': 'SHIFTBeat-Indexing-Check/1.0'})
+    request = urllib.request.Request(url, method=method, headers={'User-Agent': 'StaticSite-Indexing-Check/1.0'})
     with urllib.request.urlopen(request, timeout=30) as response:
         return response.status, response.url, response.headers, response.read() if method == 'GET' else b''
 
 
-def check_live(root, pages):
+def check_live(root, pages, origin):
     files = {'/robots.txt': ('robots.txt', 'text/plain'),
              '/sitemap.xml': ('sitemap.xml', 'application/xml')}
     files.update({urllib.parse.urlsplit(url).path: (name, 'text/html')
                   for url, name in pages.items()})
     for path, (filename, mime) in files.items():
         for method in ('GET', 'HEAD'):
-            status, final, headers, body = fetch(ORIGIN + path, method)
-            require(status == 200 and final == ORIGIN + path, f'{method} {path}: status/URL mismatch')
+            status, final, headers, body = fetch(origin + path, method)
+            require(status == 200 and final == origin + path, f'{method} {path}: status/URL mismatch')
             require(headers.get_content_type() == mime, f'{method} {path}: expected {mime}')
             require('noindex' not in headers.get('X-Robots-Tag', '').lower(), f'{path}: noindex header')
             if method == 'GET':
                 require(body == (root / filename).read_bytes(), f'{path}: live differs from release')
             print(f'PASS live: {method} {path} 200 {mime}')
-    for origin in ('http://shift-beat.com', 'http://www.shift-beat.com', 'https://www.shift-beat.com'):
+    host = urllib.parse.urlsplit(origin).hostname
+    for variant in (f'http://{host}', f'http://www.{host}', f'https://www.{host}'):
         for path in [urllib.parse.urlsplit(url).path for url in pages]:
             for method in ('GET', 'HEAD'):
-                status, final, _, _ = fetch(origin + path, method)
-                require(status == 200 and final == ORIGIN + path,
-                        f'{method} {origin + path}: redirect must preserve path and use canonical host')
-        print(f'PASS live: GET/HEAD {origin} redirects home/terms to canonical HTTPS URLs.')
+                status, final, _, _ = fetch(variant + path, method)
+                require(status == 200 and final == origin + path,
+                        f'{method} {variant + path}: redirect must preserve path and use canonical host')
+        print(f'PASS live: GET/HEAD {variant} redirects home/terms to canonical HTTPS URLs.')
 
 
 def main():
@@ -116,9 +118,10 @@ def main():
     parser.add_argument('--live', action='store_true')
     args = parser.parse_args()
     try:
-        pages = check_files(args.root)
+        origin = 'https://shift-beat.com'
+        pages = check_files(args.root, origin)
         if args.live:
-            check_live(args.root, pages)
+            check_live(args.root, pages, origin)
     except (OSError, ValueError, ET.ParseError) as error:
         print(f'FAIL indexing: {error}', file=sys.stderr)
         return 1
