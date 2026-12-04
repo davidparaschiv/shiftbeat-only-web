@@ -21,6 +21,7 @@ class Page(HTMLParser):
     def __init__(self, text):
         super().__init__()
         self.canonicals = []
+        self.refresh = []
         self.noindex = False
         self.feed(text)
 
@@ -31,6 +32,8 @@ class Page(HTMLParser):
         if tag == 'meta' and attrs.get('name', '').lower() in ('robots', 'googlebot'):
             self.noindex |= any(value in attrs.get('content', '').lower()
                                 for value in ('noindex', 'none'))
+        if tag == 'meta' and attrs.get('http-equiv', '').lower() == 'refresh':
+            self.refresh.append(attrs.get('content', ''))
 
 
 def check_files(root, origin):
@@ -66,6 +69,14 @@ def check_files(root, origin):
         if source.name == 'index.html':
             path = path[:-len('index.html')]
         url = origin + path
+        if page.refresh:
+            target = page.canonicals[0]
+            parsed = urllib.parse.urlsplit(target)
+            require(parsed.scheme == 'https' and parsed.hostname and target != url
+                    and page.refresh == [f'0; url={target}'],
+                    f'{relative}: expected an instant redirect to its HTTPS canonical')
+            require(crawler.can_fetch('Googlebot', url), f'Crawler blocked: {path}')
+            continue
         require(page.canonicals == [url], f'{source.name}: canonical mismatch')
         if not page.noindex:
             expected[url] = relative
