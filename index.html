@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="SHIFT Beat — offline DJ transition analysis for Mac. Find entry and exit points, compare Build and Release matches, and export playlist metadata to Serato and rekordbox." />
+    <meta name="description" content="SHIFT Beat — offline DJ transition analysis for Mac. Find entry and exit points, compare Build and Release matches, and export playlist metadata to Serato and rekordbox. Paid subscription required." />
     <meta name="theme-color" content="#060b0f" />
     <title>SHIFT Beat — Offline DJ Transition Analysis for Mac</title>
     <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
@@ -13,15 +13,15 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="SHIFT Beat" />
     <meta property="og:title" content="SHIFT Beat — Find your next transition" />
-    <meta property="og:description" content="Offline DJ transition analysis for Mac. Discover entry and exit points, explore Build and Release matches, and export playlist metadata to Serato and rekordbox." />
+    <meta property="og:description" content="Offline DJ transition analysis for Mac. Discover entry and exit points, explore Build and Release matches, and export playlist metadata to Serato and rekordbox. Paid subscription required." />
     <meta property="og:url" content="https://shift-beat.com/" />
     <meta property="og:image" content="https://shift-beat.com/assets/social-card.png" />
     <meta property="og:image:alt" content="SHIFT Beat — offline transition analysis for Mac" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="SHIFT Beat — Find your next transition" />
-    <meta name="twitter:description" content="Analyze your local library. Find the cut. Feel the shift." />
+    <meta name="twitter:description" content="Analyze your local DJ library and find transition points. Paid subscription required." />
     <meta name="twitter:image" content="https://shift-beat.com/assets/social-card.png" />
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "SHIFT Beat", "url": "https://shift-beat.com/", "operatingSystem": "macOS 15 or newer", "applicationCategory": "MultimediaApplication", "description": "Offline music analysis for DJ entry and exit points, Build and Release transition matches, and cue exports.", "offers": [{"@type": "Offer", "price": "25", "priceCurrency": "EUR", "description": "Monthly subscription. EUR 25 per month. Cancel anytime."}, {"@type": "Offer", "price": "200", "priceCurrency": "EUR", "description": "Yearly subscription. EUR 200 per year. Cancel anytime."}], "featureList": ["Playlist metadata export to Serato and rekordbox", "Analyze MP3, AIF/AIFF, FLAC, WAV, and AAC files from your local library", "Find entry and exit points with beat and downbeat detection", "Explore up to 25 Build and 25 Release matches per track", "Compare compatible tracks within ±8 BPM", "Reopen saved analysis without rescanning your music", "Export CSV, JSON and rekordbox XML cues"]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "SHIFT Beat", "url": "https://shift-beat.com/", "operatingSystem": "macOS 15 or newer", "applicationCategory": "MultimediaApplication", "isAccessibleForFree": false, "description": "Offline music analysis for DJ entry and exit points, Build and Release transition matches, and cue exports.", "offers": [{"@type": "Offer", "price": "25", "priceCurrency": "EUR", "description": "Monthly subscription. EUR 25 per month. Cancel anytime."}, {"@type": "Offer", "price": "200", "priceCurrency": "EUR", "description": "Yearly subscription. EUR 200 per year. Cancel anytime."}], "featureList": ["Playlist metadata export to Serato and rekordbox", "Analyze MP3, AIF/AIFF, FLAC, WAV, and AAC files from your local library", "Find entry and exit points with beat and downbeat detection", "Explore up to 25 Build and 25 Release matches per track", "Compare compatible tracks within ±8 BPM", "Reopen saved analysis without rescanning your music", "Export CSV, JSON and rekordbox XML cues"]}</script>
     <link rel="stylesheet" href="styles.css" />
     <script src="app.js?v=20261126-stripe-billing" defer></script>
   </head>
@@ -45,7 +45,7 @@
       </a>
       <nav class="header-actions" aria-label="Primary navigation">
         <a class="header-download" href="terms.html">Terms</a>
-        <a class="header-download" href="#download">Download</a>
+        <a class="header-download" href="#download">Plans &amp; download</a>
       </nav>
     </header>
 
@@ -55,7 +55,8 @@
           <p class="kicker"><span></span> Offline transition analysis</p>
           <h1>Find the cut.<br /><em>Feel the shift.</em></h1>
           <p class="lead">Find where to leave one track and enter the next. Analyze your local library, explore ranked transitions, and hear the handoff before your set.</p>
-          <a class="button" href="#download">Download SHIFT Beat <span>↓</span></a>
+          <a class="button" href="#download">See plans &amp; download <span>↓</span></a>
+          <p class="platforms">Paid subscription required · €25/month or €200/year</p>
           <p class="platforms">macOS 15+ · Intel &amp; Apple Silicon</p>
         </div>
 
@@ -134,6 +135,7 @@
       <section class="download" id="download" aria-labelledby="download-title">
         <p class="section-label">Download</p>
         <h2 id="download-title">Get SHIFT Beat.</h2>
+        <p class="download-note">SHIFT Beat requires a paid subscription. There is no free edition.</p>
         <label class="billing-plan-toggle"><span>Pay monthly</span><input id="billing-yearly" type="checkbox" role="switch" aria-label="Pay yearly" /><span class="billing-plan-track" aria-hidden="true"></span><span>Pay yearly</span></label>
         <p class="download-note" aria-live="polite"><span class="subscription-price"><span id="subscription-price">€25 per month</span><small class="yearly-discount" id="yearly-discount" hidden>33% off</small></span> · Cancel anytime · License delivered by email.</p>
 
@@ -150,19 +152,10 @@
         <div class="download-list">
           <a class="release-download" href="https://github.com/davidparaschiv/shiftbeat-only-web/releases/latest/download/SHIFT.Beat.dmg">
             <svg class="os-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.7 12.8c0-2.7 2.2-4 2.3-4.1-1.3-1.9-3.3-2.1-4-2.1-1.7-.2-3.3 1-4.2 1-.9 0-2.2-1-3.7-1-1.9 0-3.7 1.1-4.7 2.8-2 3.5-.5 8.7 1.4 11.5 1 1.4 2.1 2.9 3.6 2.8 1.4-.1 2-1 3.7-1s2.2 1 3.7 1c1.5 0 2.5-1.4 3.5-2.8 1.1-1.6 1.5-3.2 1.6-3.3-.1 0-3.2-1.2-3.2-4.8ZM13.9 4.8c.8-1 1.4-2.4 1.2-3.8-1.2.1-2.7.8-3.6 1.8-.8.9-1.4 2.3-1.2 3.6 1.4.1 2.8-.7 3.6-1.6Z" /></svg>
-            <span><strong>Download SHIFT Beat for Mac</strong><small>macOS 15+ · Intel &amp; Apple Silicon</small><small>Latest release · DMG installer</small></span>
+            <span><strong>Download SHIFT Beat for Mac</strong><small>macOS 15+ · Intel &amp; Apple Silicon</small><small>DMG installer · Paid license required</small></span>
             <b class="arrow" aria-hidden="true">↓</b>
           </a>
         </div>
-      </section>
-      <section class="also-product" aria-labelledby="also-product-title">
-        <p class="section-label">Check also:</p>
-        <a class="also-product-card" href="https://bombu-dj.com/">
-          <img src="assets/bombu-icon.png" width="56" height="56" alt="" loading="lazy" />
-          <div class="also-product-copy"><h2 id="also-product-title">Bombu DJ</h2><span class="also-product-description">Our DJ Pioneer DDJ FLX4 soft</span></div>
-          <svg class="also-product-wave" viewBox="0 0 64 24" fill="none" aria-hidden="true"><path d="M1 12h7l4-5 5 10 6-15 7 20 7-17 6 12 5-9 5 4h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span class="also-product-arrow" aria-hidden="true">↗</span>
-        </a>
       </section>
     </main>
 

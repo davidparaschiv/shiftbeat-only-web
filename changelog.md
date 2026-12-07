@@ -1,55 +1,30 @@
-## 2026-11-27
+## 2026-12-07 — Paid subscription messaging
 
-- Updated Bombu compatibility from macOS 26+ to macOS 15+ on the product page, Terms, search/social metadata, structured data and crawler information. Text-only change; screenshot and styling preserved. Validation: indexing and whitespace checks. No integration tests run.
+- Clarified that SHIFT Beat requires a paid subscription and removed the separate product promotion and legacy route.
 
 ## 2026-11-26
 
-- Deployment follow-up: the owner explicitly authorized pushing the Bombu frontend, then backend, running the existing backend sync script, and finally publishing the website with ./deploy.sh. Integration tests remain excluded from this follow-up.
-
-- Simplified the separate Bombu page `/product-bombu/` to email plus the existing monthly/yearly switch. Removed name/address/country/city fields and catalog requests; Stripe Checkout collects billing details. Added a short Stripe collection note and versioned the Bombu app script to avoid stale form code. Existing prices, discount, screenshot, subscription messages and management/download links are preserved. Root SHIFT Beat changes in other entries are separate work.
-- Bombu verification: JavaScript syntax and source/whitespace review only; no integration suite or provider requests. Matching Bombu backend migration/functions must be deployed before publication. No commit, push or deployment performed for this change.
-
 - Simplified only the root SHIFT Beat subscription form to email; monthly/yearly switch, prices, centered panel, subscription messages and management/download links are preserved. Stripe collects full name, address, country and city. Removed form catalog loading and billing fields; checkout sends email/plan only, while controls stay locked during the request. Updated Terms and versioned app.js.
-- Local Chrome/WebKit checks passed at 320/390/1440px for email validation, yearly payload, disabled controls, error recovery and no overflow. Indexing, JavaScript syntax and whitespace checks passed. No country/city-loading tests added, no provider requests or hosted integration suite run. The owner authorized publication after successful SHIFT Beat backend sync; hosted integration tests remain unrun. Separate pending product-bombu edits are preserved locally and excluded from this publication.
+- Local Chrome/WebKit checks passed at 320/390/1440px for email validation, yearly payload, disabled controls, error recovery and no overflow. Indexing, JavaScript syntax and whitespace checks passed. No country/city-loading tests added, no provider requests or hosted integration suite run. The owner authorized publication after successful SHIFT Beat backend sync; hosted integration tests remain unrun.
 
 ## 2026-11-23
 
-- Centered the SHIFT Beat Download section from its heading through the download button, including the plan switch, pricing, billing panel and subscription-management row. Kept form and download-button contents aligned as before; no Bombu or backend changes.
+- Centered the SHIFT Beat Download section from its heading through the download button, including the plan switch, pricing, billing panel and subscription-management row. Kept form and download-button contents aligned as before.
 - Validation: Chrome/WebKit at 320/390/1440px confirmed centered direct elements, preserved internal alignment and no horizontal overflow. Indexing and whitespace checks passed.
 
 ## 2026-11-19
 
-- Removed the requested compatibility/internet note beneath Bombu pricing on `/product-bombu/`. Validation: indexing and whitespace checks passed.
-
-- Added SHIFT Beat monthly/yearly selection using the Bombu toggle pattern in SHIFT Beat colors: €25/month by default, €200/year with a small gray 33% off badge. Checkout sends only the plan and locks the switch while opening. Updated Terms and crawler pricing information. Yearly checkout also requires the backend to confirm the yearly plan, preventing an older monthly-only deployment from opening a monthly checkout for a yearly selection. Bombu files unchanged.
+- Added SHIFT Beat monthly/yearly selection: €25/month by default, €200/year with a small gray 33% off badge. Checkout sends only the plan and locks the switch while opening. Updated Terms and crawler pricing information. Yearly checkout also requires the backend to confirm the yearly plan, preventing an older monthly-only deployment from opening a monthly checkout for a yearly selection.
 - Validation: JavaScript syntax, indexing and whitespace checks passed; local browser checks at 1440px, 390px and 320px confirmed default/changed pricing, badge visibility, no horizontal overflow, selected plan payload and disabled switch during checkout. Browser requests used local display fixtures and did not contact Supabase.
 
-## 2026-11-19
-
-- Added the Bombu product page's simple Pay monthly / Pay yearly switch, defaulting to EUR 25/month with EUR 200/year as the alternative. The price and subscribe label follow the selection, and checkout sends only the plan name to the backend. Yearly displays a small “33% off” badge immediately to the right of its price, with a 50%-opacity gray background and light gray text. Updated Bombu Terms and structured offers; app screenshot and root SHIFT Beat product are unchanged.
-- Validation: JavaScript syntax, indexing for all four pages, structured JSON and whitespace passed. An isolated offline pricing fixture passed 27 checks at 320/390/1440px, including toggle state, selected checkout plan, badge position/colors and no horizontal overflow; inspected mobile/desktop renders. No country/city loading test or hosted payment was performed. The owner explicitly authorized website publication before the backend because the app is not live yet; matching backend setup is documented in the backend YEARLY-BILLING.md. Native app packaging is unaffected.
-
-## 2026-11-17
-
-- Updated the copied Bombu page download URL in browser configuration and HTML fallback to the Bombu.dmg asset in the latest shiftbeat-only-web GitHub release.
-- Validation: JavaScript syntax, both download references, indexing checks and whitespace checks passed.
-
 ## 2026-11-16
-
-- Added the same already-active handling to the independent Bombu product page at `/product-bombu/`, showing the exact agreed message in its existing green purchase-status area beside Manage subscription. No root-page code or styles changed by this update.
 
 - Show the agreed existing-subscription message for `?payment=already-active`, using the same purchase status area and success styling as payment confirmation. Existing Manage subscription link is retained.
 - Validation: JavaScript syntax, payment-result display checks and indexing validation passed.
 
 ## 2026-11-15
 
-- Styled the Bombu cross-promotion as a compact navy card with scoped blue/violet accents, app icon, decorative waveform and circular arrow; retained requested copy and product route. Mobile layout hides the waveform and wraps the description. Rendered and inspected the isolated section using cached headless Chromium at desktop/390px/320px, with no horizontal overflow and card heights 86–105px. Corrected the temporary preview harness charset/font-import removal before final renders; no preview-only changes shipped. Indexing and whitespace checks passed. No backend calls, push or deployment.
-
-- Changed the “Check also: Bombu.” card description to the owner’s wording: “Our DJ Pioneer DDJ FLX4 soft”. Layout, link, copied product and backend unchanged. Whitespace check passed; no deployment.
-
-- Added an isolated Bombu public-site snapshot at product-bombu/ and a responsive “Check also: Bombu” homepage section. Preserved Bombu branding, separate Terms/styles/scripts, public Supabase configuration, Stripe portal and installer URL. Original Bombu project public-file hashes verified unchanged.
-- Adapted copied canonical/social/structured URLs and Terms home links to the nested route; extended root sitemap/crawler information and indexing validation to four pages. Publishing now archives committed public paths, including the copied product, rather than recursively copying the working directory.
-- Local references, structured JSON, JavaScript/shell syntax, indexing, whitespace and static GET/HEAD checks passed; /product-bombu redirects to /product-bombu/ in the local static server. First HTTP smoke check closed a large response unread and produced a local BrokenPipeError; repeated check consumes responses. Owner confirmed they will handle Bombu backend origin permission separately; frontend checkout remains connected to Bombu, with existing bombu.net Stripe return URLs until the owner changes the backend. No backend changes, Supabase requests, checkout transactions, push or deployment performed.
+- Publishing now archives committed public files.
 
 ## 2026-11-08
 
@@ -88,4 +63,3 @@
 - Reviewed the deployed checkout source without changing it: the billed amount is controlled by the backend STRIPE_PRICE_ID. Remote Stripe configuration was not changed; checkout still requires separate backend configuration.
 - Checks: parsed structured pricing data; verified displayed prices and Terms, checked local HTML references, and ran git diff --check. No live payment or browser visual test was run.
 - Reviewed the native app Scripts/build.py and packaging dependencies; website pricing changes need no app/DMG build updates.
-
