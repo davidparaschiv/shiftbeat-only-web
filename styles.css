@@ -25,7 +25,6 @@ header { height:84px; display:flex; align-items:center; justify-content:space-be
 .hero::after { position:absolute; z-index:-1; top:0; right:-160px; width:720px; height:600px; content:""; border-radius:50%; background:radial-gradient(circle,rgba(36,224,240,.2),transparent 68%); filter:blur(16px); }
 .kicker,.section-label { color:var(--muted); font:700 12px/1 "Space Mono",monospace; letter-spacing:.1em; text-transform:uppercase; }
 .kicker { display:flex; align-items:center; gap:10px; margin:0 0 26px; }
-.kicker span { width:7px; height:7px; border-radius:50%; background:var(--green); box-shadow:0 0 13px var(--green); }
 h1,h2,h3,p { text-wrap:balance; }
 h1 { margin:0; max-width:660px; font-size:clamp(54px,6.1vw,88px); line-height:.98; letter-spacing:-.065em; }
 h1 em { color:var(--cyan); font-style:normal; }
@@ -170,10 +169,9 @@ a:focus-visible,button:focus-visible { outline:2px solid var(--cyan); outline-of
 .export-notice-destinations strong { padding:5px 11px; border:1px solid rgba(115,250,140,.2); border-radius:6px; background:rgba(6,11,15,.45); color:var(--green); font-size:12px; font-weight:600; letter-spacing:-.02em; line-height:1.2; }
 .export-notice-destinations strong:last-child { color:var(--cyan); border-color:rgba(36,224,240,.2); }
 .export-notice-plus { color:var(--muted); font-size:11px; }
-.export-notice-arrow { color:var(--cyan); font-size:22px; font-weight:400; }
 #playlist-export { scroll-margin-top:calc(var(--partner-bar-height) + 30px); }
 @media(max-width:700px) { .export-notice-copy { flex-direction:column; align-items:flex-start; gap:7px; } .export-notice-label { display:none; } }
-@media(max-width:560px) { .partner-bar-inner { padding:10px 13px; gap:12px; } .export-notice-title { font-size:12px; } .export-notice-destinations { gap:7px; } .export-notice-destinations strong { padding:4px 9px; font-size:11px; } .export-notice-arrow { margin-left:auto; } }
+@media(max-width:560px) { .partner-bar-inner { padding:10px 13px; gap:12px; } .export-notice-title { font-size:12px; } .export-notice-destinations { gap:7px; } .export-notice-destinations strong { padding:4px 9px; font-size:11px; } }
 
 /* Billing continues the original purchase/download panel style. */
 [hidden] { display:none!important; }
