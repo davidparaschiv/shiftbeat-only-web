@@ -152,6 +152,19 @@ a:focus-visible,button:focus-visible { outline:2px solid var(--cyan); outline-of
 .export-notice-icon svg { width:19px; height:19px; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
 .export-notice-copy { display:flex; align-items:center; gap:24px; min-width:0; flex:1; }
 .export-notice-title { color:var(--text); font-size:13px; font-weight:600; letter-spacing:-.01em; }
+.export-notice-title-plus {
+  display:inline-grid;
+  place-items:center;
+  width:1.45em;
+  height:1.45em;
+  margin-inline:.22em;
+  border:1px solid rgba(36,224,240,.3);
+  border-radius:50%;
+  background:linear-gradient(135deg,rgba(36,224,240,.16),rgba(115,250,140,.08));
+  color:var(--cyan);
+  line-height:1;
+  vertical-align:middle;
+}
 .export-notice-destinations { display:flex; align-items:center; gap:9px; }
 .export-notice-label { color:var(--muted); font-size:11px; }
 .export-notice-destinations strong { padding:5px 11px; border:1px solid rgba(115,250,140,.2); border-radius:6px; background:rgba(6,11,15,.45); color:var(--green); font-size:12px; font-weight:600; letter-spacing:-.02em; line-height:1.2; }
