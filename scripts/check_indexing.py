@@ -109,7 +109,7 @@ def check_live(root, pages, origin):
                 status, final, _, _ = fetch(variant + path, method)
                 require(status == 200 and final == origin + path,
                         f'{method} {variant + path}: redirect must preserve path and use canonical host')
-        print(f'PASS live: GET/HEAD {variant} redirects home/terms to canonical HTTPS URLs.')
+        print(f'PASS live: GET/HEAD {variant} redirects public pages to canonical HTTPS URLs.')
 
 
 def main():

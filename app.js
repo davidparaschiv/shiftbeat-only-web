@@ -14,13 +14,17 @@ document.querySelector('.release-download').addEventListener('click', () => {
 const purchaseForm = document.querySelector('#purchase-form');
 const purchaseEmail = document.querySelector('#purchase-email');
 const purchaseButton = document.querySelector('#purchase-button');
+const billingPlans = document.querySelector('#billing-plans');
 const billingYearly = document.querySelector('#billing-yearly');
 function updatePlan() {
-  document.querySelector('#subscription-price').textContent = billingYearly.checked ? '€200 per year' : '€25 per month';
-  document.querySelector('#subscribe-label').textContent = billingYearly.checked ? 'Subscribe · €200/year' : 'Subscribe · €25/month';
-  document.querySelector('#yearly-discount').hidden = !billingYearly.checked;
+  const yearly = billingYearly.checked;
+  document.querySelector('#plans-title').textContent = yearly ? 'Buy yearly license' : 'Buy monthly license';
+  document.querySelector('#subscription-price').textContent = yearly ? '€200' : '€25';
+  document.querySelector('#subscription-period').textContent = yearly ? 'per year' : 'per month';
+  document.querySelector('#subscribe-label').textContent = yearly ? 'Subscribe · €200/year' : 'Subscribe · €25/month';
+  document.querySelector('#yearly-discount').hidden = !yearly;
 }
-billingYearly.addEventListener('change', updatePlan);
+billingPlans.addEventListener('change', updatePlan);
 updatePlan();
 const purchaseStatus = document.querySelector('#purchase-status');
 let checkoutBusy = false;
@@ -30,7 +34,7 @@ function setPurchaseStatus(message, type = '') {
   purchaseStatus.dataset.type = type;
 }
 function updateSubmit() {
-  billingYearly.disabled = checkoutBusy;
+  billingPlans.disabled = checkoutBusy;
   purchaseButton.disabled = checkoutBusy;
 }
 
