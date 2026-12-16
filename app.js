@@ -2,6 +2,15 @@ document.querySelector('#year').textContent = new Date().getFullYear();
 
 const supabaseUrl = 'https://mjksxhimhginciznfksv.supabase.co';
 const supabasePublishableKey = 'sb_publishable_FT5nLM-081hjs68xD0dy2A_97cGMK3T';
+document.querySelector('.release-download').addEventListener('click', () => {
+  // Leave navigation to the link and let the request finish in the background.
+  void fetch(`${supabaseUrl}/functions/v1/downloads`, {
+    keepalive: true,
+    cache: 'no-store',
+    credentials: 'omit',
+  }).catch(() => {});
+});
+
 const purchaseForm = document.querySelector('#purchase-form');
 const purchaseEmail = document.querySelector('#purchase-email');
 const purchaseButton = document.querySelector('#purchase-button');
