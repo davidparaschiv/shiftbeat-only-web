@@ -96,21 +96,6 @@ h1 em { color:var(--cyan); font-style:normal; }
   overflow:hidden;
 }
 .app-shot-image img { display:block; width:100%; height:100%; object-fit:contain; }
-.app-shot-expand {
-  position:absolute;
-  right:8px;
-  bottom:8px;
-  display:grid;
-  place-items:center;
-  width:36px;
-  height:36px;
-  border:1px solid rgba(36,224,240,.32);
-  border-radius:7px;
-  background:#080f14;
-  color:var(--cyan);
-  font-size:17px;
-}
-.app-shot-image:hover .app-shot-expand { background:var(--cyan); color:var(--bg); }
 .app-shot figcaption { padding:14px 6px 6px; }
 .app-shot h3 { margin:0 0 5px; font-size:clamp(17px,2vw,21px); }
 .app-shot p { margin:0; color:#a7bcc5; font-size:15px; line-height:1.5; text-wrap:pretty; }
