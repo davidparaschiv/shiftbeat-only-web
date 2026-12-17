@@ -160,6 +160,12 @@ footer .logo img { width:30px; height:30px; }
 @media (max-width:700px) { .subscription-panel { grid-template-columns:minmax(0,1fr); gap:22px; } }
 @media (max-width:900px) { .hero { grid-template-columns:1fr; padding-top:90px; } .hero-visual { min-height:400px; } }
 @media (max-width:560px) { :root { --page-gutter:14px; } header { height:72px; } .header-actions { gap:7px; } .header-download { padding:9px 11px; } .hero { min-height:auto; padding:58px 0 50px; } h1 { font-size:clamp(52px,14vw,66px); } .lead { font-size:16px; } .hero-visual { min-height:310px; } .feature-grid { grid-template-columns:1fr; } .features { padding:85px 0 100px; } .download { padding:90px 0 110px; } .download-list a { min-height:92px; padding:18px; touch-action:manipulation; } footer { min-height:130px; padding:24px 0; align-items:flex-start; flex-direction:column; justify-content:center; gap:16px; } footer p { margin:0; } }
+@media (max-width:560px) and (orientation:portrait) {
+  footer { align-items:center; gap:0; text-align:center; }
+  footer .footer-support { order:1; }
+  footer p { order:2; margin-top:4px; }
+  footer .logo { order:3; margin-top:2em; }
+}
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { animation-duration:.01ms!important; transition-duration:.01ms!important; } }
 
 .button { color:var(--bg); }
