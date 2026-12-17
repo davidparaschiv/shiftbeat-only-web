@@ -1,3 +1,7 @@
+## 2026-12-17 — Homepage visit counter
+
+- Added a background visit request after the homepage loads. The response is ignored and the page displays no visit or error message.
+
 ## 2026-12-07 — Paid subscription messaging
 
 - Clarified that SHIFT Beat requires a paid subscription and removed the separate product promotion and legacy route.
