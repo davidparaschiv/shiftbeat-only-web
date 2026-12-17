@@ -22,18 +22,6 @@ document.querySelector('.release-download').addEventListener('click', () => {
 const purchaseForm = document.querySelector('#purchase-form');
 const purchaseEmail = document.querySelector('#purchase-email');
 const purchaseButton = document.querySelector('#purchase-button');
-const billingPlans = document.querySelector('#billing-plans');
-const billingYearly = document.querySelector('#billing-yearly');
-function updatePlan() {
-  const yearly = billingYearly.checked;
-  document.querySelector('#plans-title').textContent = yearly ? 'Buy yearly license' : 'Buy monthly license';
-  document.querySelector('#subscription-price').textContent = yearly ? '€200' : '€25';
-  document.querySelector('#subscription-period').textContent = yearly ? 'per year' : 'per month';
-  document.querySelector('#subscribe-label').textContent = yearly ? 'Subscribe · €200/year' : 'Subscribe · €25/month';
-  document.querySelector('#yearly-discount').hidden = !yearly;
-}
-billingPlans.addEventListener('change', updatePlan);
-updatePlan();
 const purchaseStatus = document.querySelector('#purchase-status');
 let checkoutBusy = false;
 
@@ -42,7 +30,6 @@ function setPurchaseStatus(message, type = '') {
   purchaseStatus.dataset.type = type;
 }
 function updateSubmit() {
-  billingPlans.disabled = checkoutBusy;
   purchaseButton.disabled = checkoutBusy;
 }
 
@@ -62,11 +49,10 @@ purchaseForm.addEventListener('submit', async (event) => {
   try {
     const response = await fetch(`${supabaseUrl}/functions/v1/create-checkout`, {
       method: 'POST', headers: { apikey: supabasePublishableKey, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: purchaseEmail.value.trim(), plan: billingYearly.checked ? 'yearly' : 'monthly' }),
+      body: JSON.stringify({ email: purchaseEmail.value.trim(), plan: 'monthly' }),
     });
     const result = await response.json().catch(() => ({}));
     if (!response.ok || !result.url) throw new Error(result.error || 'Checkout is temporarily unavailable.');
-    if (billingYearly.checked && result.plan !== 'yearly') throw new Error('Yearly checkout is temporarily unavailable. Please try again later.');
     const target = new URL(result.url);
     if (target.protocol !== 'https:') throw new Error('Invalid checkout address.');
     window.location.assign(target.href);
