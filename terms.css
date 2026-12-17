@@ -21,7 +21,7 @@ h1 { margin:0; font:700 clamp(46px,7vw,72px)/1 "Barlow Condensed",Barlow,system-
 .terms-card h2 { margin:1px 0 0; font-size:17px; line-height:1.4; letter-spacing:-.01em; }
 .terms-card p { grid-column:2; margin:0; color:#b5c3cc; font-size:16px; line-height:1.65; }
 .terms-contact { color:var(--cyan); text-decoration:underline; text-underline-offset:.2em; }
-footer { min-height:120px; display:flex; align-items:center; justify-content:space-between; gap:24px; margin-top:72px; border-top:1px solid var(--line); }
+footer { min-height:120px; display:flex; align-items:center; justify-content:center; text-align:center; margin-top:72px; border-top:1px solid var(--line); }
 footer p { margin:0; color:var(--muted); font-size:14px; }
 footer a { color:#b9bbc0; }
 footer a:hover,footer a:focus-visible { color:var(--cyan); outline:none; }
@@ -33,7 +33,7 @@ footer a:hover,footer a:focus-visible { color:var(--cyan); outline:none; }
   .terms-heading { padding:72px 0 40px; }
   .terms-card section { grid-template-columns:1fr; gap:10px; padding:24px 20px; }
   .terms-card p { grid-column:auto; }
-  footer { min-height:150px; align-items:flex-start; flex-direction:column; justify-content:center; gap:8px; margin-top:52px; }
+  footer { min-height:150px; margin-top:52px; }
 }
 
 .algorithm-heading h1 { text-wrap:balance; }
