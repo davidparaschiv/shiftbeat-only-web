@@ -62,7 +62,7 @@
         }
       }
     </script>
-    <link rel="stylesheet" href="styles.css?v=20261217-portrait-footer" />
+    <link rel="stylesheet" href="styles.css?v=20261219-subscribe" />
     <script src="app.js?v=20261217-monthly" defer></script>
   </head>
   <body>
@@ -176,21 +176,26 @@
 
         <section class="subscription-panel" aria-labelledby="plans-title">
           <div class="subscription-plan">
-            <h3 class="plans-title" id="plans-title">Subscribe to SHIFT Beat</h3>
+            <div class="subscription-heading">
+              <img src="assets/shiftbeat-icon.png" width="48" height="48" alt="" />
+              <h3 class="plans-title" id="plans-title">Subscribe to SHIFT Beat</h3>
+            </div>
             <p class="subscription-price"><strong>€25</strong> <span>per month</span></p>
             <p class="subscription-terms">Cancel anytime</p>
           </div>
 
           <form class="purchase-form" id="purchase-form" novalidate>
             <div class="billing-field"><label for="purchase-email">Email address</label><input id="purchase-email" aria-describedby="purchase-status" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="you@example.com" required /></div>
-            <button class="billing-submit" id="purchase-button" type="submit" disabled><span>Subscribe · €25/month</span> <span aria-hidden="true">→</span></button>
-            <p class="billing-checkout-note"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="7" width="9" height="7" rx="1.5"/><path d="M5.5 7V4.5a2.5 2.5 0 0 1 5 0V7"/></svg>Secure checkout with Stripe</p>
+            <button class="billing-submit" id="purchase-button" type="submit" disabled>Subscribe <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="billing-checkout-note">
+              <a href="https://stripe.com/" target="_blank" rel="noopener noreferrer" aria-label="Powered by Stripe (opens in a new tab)"><img src="assets/powered-by-stripe.svg" width="150" height="34" alt="Powered by Stripe" /></a>
+            </div>
             <p class="purchase-status" id="purchase-status" role="status" aria-live="polite"></p>
           </form>
 
           <div class="subscription-management">
             <p>Update payment details or cancel using your payment email.</p>
-            <a class="billing-submit" href="https://billing.stripe.com/p/login/cNi9AM5Rm95q5wxa2d28800">Manage subscription</a>
+            <a class="subscription-manage-link" href="https://billing.stripe.com/p/login/cNi9AM5Rm95q5wxa2d28800">Manage subscription</a>
           </div>
         </section>
       </section>
