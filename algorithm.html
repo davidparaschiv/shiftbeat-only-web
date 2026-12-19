@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Learn how SHIFT Beat compares beats, energy and harmonic similarity to find DJ transition hot cues for Drop Beat, Release Tension and Maintain." />
+    <meta name="theme-color" content="#060b0f" />
+    <title>Our Algorithm · SHIFT Beat</title>
+    <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
+    <link rel="apple-touch-icon" href="assets/shiftbeat-icon.png" />
+    <link rel="canonical" href="https://shift-beat.com/algorithm.html" />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="SHIFT Beat" />
+    <meta property="og:title" content="How SHIFT Beat calculates your hot cues" />
+    <meta property="og:description" content="Learn how SHIFT Beat compares beats, energy and harmonic similarity to find DJ transition hot cues for Drop Beat, Release Tension and Maintain." />
+    <meta property="og:url" content="https://shift-beat.com/algorithm.html" />
+    <meta property="og:image" content="https://shift-beat.com/assets/social-card.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "@id": "https://shift-beat.com/algorithm.html",
+        "url": "https://shift-beat.com/algorithm.html",
+        "name": "How SHIFT Beat calculates your hot cues",
+        "description": "Learn how SHIFT Beat compares beats, energy and harmonic similarity to find DJ transition hot cues for Drop Beat, Release Tension and Maintain.",
+        "about": { "@id": "https://shift-beat.com/#app" }
+      }
+    </script>
+    <link rel="stylesheet" href="terms.css?v=20261217-centered-footer" />
+  </head>
+  <body>
+    <header>
+      <a class="logo" href="/" aria-label="SHIFT Beat home">
+        <img src="assets/shiftbeat-icon.png" alt="" />
+        <span>SHIFT <b>Beat</b></span>
+      </a>
+      <a class="back-link" href="/">Back to home</a>
+    </header>
+
+    <main>
+      <section class="terms-heading algorithm-heading">
+        <h1>How SHIFT Beat calculates your hot cues</h1>
+      </section>
+
+      <article class="terms-card algorithm-card">
+        <div class="algorithm-copy">
+          <p>SHIFT Beat treats hot cue selection as a <strong>discrete optimization problem</strong>. It finds candidate points around downbeats and musical boundaries, then evaluates combinations of OUT and IN cues across tempo-compatible tracks.</p>
+
+          <p>Each candidate is represented by a series of <strong>beat-level feature vectors</strong> describing loudness, bass energy, and rhythmic activity. SHIFT Beat measures both the change at the handoff and how those features evolve over the following beats. This distinguishes a sustained drop from a single loud hit. It measures <strong>harmonic similarity</strong> by comparing normalized pitch-class profiles and estimates <strong>local beat regularity</strong> from the variation in time between beats.</p>
+
+          <p>Each cue pair receives a <strong>weighted score</strong> that combines those measurements with the tempo adjustment required and the quality of both cue points. The objective changes with the transition type.</p>
+        </div>
+
+        <figure class="algorithm-flow">
+          <img src="assets/algorithm-cue-flow.webp" width="1536" height="640" alt="Three steps: find cues at downbeats, compare aligned OUT and IN waveforms, and rank the pairs by score." />
+        </figure>
+
+        <ul class="algorithm-modes">
+          <li><strong>Drop Beat</strong> rewards a strong, sustained arrival and penalizes entrances whose energy fades after the initial hit.</li>
+          <li><strong>Release Tension</strong> rewards a clear phrase ending and a sustained decrease in energy or rhythmic density.</li>
+          <li><strong>Maintain</strong> penalizes deviations in loudness, bass weight, and groove so the handoff keeps the same momentum.</li>
+        </ul>
+      </article>
+    </main>
+
+    <footer>
+      <p><a href="mailto:support@shift-beat.com">support@shift-beat.com</a></p>
+    </footer>
+  </body>
+</html>
