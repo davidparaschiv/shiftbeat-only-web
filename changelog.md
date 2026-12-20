@@ -1,3 +1,10 @@
+## 2026-12-20 — Trial and transition preview
+
+- Added a playable ten-second Loop Build demo with synchronized seeking, cover art and the match score.
+- Added direct Mac downloads, a phone dialog with email, share and copy actions, and trial information on the first screen.
+- Made the app gallery interactive and clarified Mac compatibility, GPU acceleration and local audio processing.
+- Count production visits and download clicks only on the SHIFT Beat domain.
+
 ## 2026-12-17 — Homepage visit counter
 
 - Added a background visit request after the homepage loads. The response is ignored and the page displays no visit or error message.
