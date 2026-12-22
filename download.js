@@ -84,10 +84,6 @@ if (mobileDevice) {
   }
 }
 
-document.querySelectorAll('.release-download').forEach(link => {
-  link.addEventListener('click', () => record('downloads'));
-});
-
 shareButton.hidden = !navigator.share;
 shareButton.addEventListener('click', async () => {
   try {

@@ -2,14 +2,6 @@ document.querySelector('#year').textContent = new Date().getFullYear();
 
 const supabaseUrl = 'https://mjksxhimhginciznfksv.supabase.co';
 const supabasePublishableKey = 'sb_publishable_FT5nLM-081hjs68xD0dy2A_97cGMK3T';
-function record(event) {
-  if (location.hostname !== 'shift-beat.com' && location.hostname !== 'www.shift-beat.com') return;
-  void fetch(`${supabaseUrl}/functions/v1/${event}`, {
-    keepalive: true,
-    cache: 'no-store',
-    credentials: 'omit',
-  }).catch(() => {});
-}
 
 const menu = document.querySelector('.site-menu');
 document.addEventListener('click', event => {

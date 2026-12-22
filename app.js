@@ -12,7 +12,6 @@ function followDownloadLink() {
 }
 
 if (!followDownloadLink()) {
-  window.addEventListener('load', () => record('visits-sb'), { once: true });
   window.addEventListener('hashchange', followDownloadLink);
 }
 
