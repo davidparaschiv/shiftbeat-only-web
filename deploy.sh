@@ -29,7 +29,7 @@ git -C "$TEMP_DIR" rm -rf . >/dev/null 2>&1 || true
 
 # Publish only committed public files.
 # No backend directories, source repositories, local credentials or caches.
-PUBLIC_FILES=(index.html algorithm.html terms.html styles.css terms.css app.js favicon.png robots.txt sitemap.xml llms.txt CNAME)
+PUBLIC_FILES=(index.html download.html algorithm.html terms.html styles.css download.css terms.css site.js app.js download.js favicon.png robots.txt sitemap.xml llms.txt CNAME)
 git -C "$REPO_ROOT" archive HEAD -- "${PUBLIC_FILES[@]}" assets | tar -x -C "$TEMP_DIR"
 touch "$TEMP_DIR/.nojekyll"
 

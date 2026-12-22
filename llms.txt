@@ -16,9 +16,9 @@ A 7-day free trial is available on both platforms. Continued use requires a €2
 
 ## Downloads and support
 
-- [Free trial and downloads](https://shift-beat.com/#download): Get the latest installer for Mac or Windows.
+- [Free trial and downloads](https://shift-beat.com/download.html): Get the latest installer for Mac or Windows.
 - [Mac installer](https://github.com/davidparaschiv/shiftbeat-only-web/releases/latest/download/SHIFT.Beat.dmg)
 - [Windows x64 installer](https://github.com/davidparaschiv/shiftbeat-only-web/releases/latest/download/SHIFT-Beat-Windows-10-11-x64.msi)
-- [Monthly subscription](https://shift-beat.com/#pricing): Subscribe or use the “Cancel anytime” link to manage an existing subscription in Stripe.
+- [Monthly subscription](https://shift-beat.com/download.html#pricing): Subscribe or use the “Cancel anytime” link to manage an existing subscription in Stripe.
 - [Terms of Service](https://shift-beat.com/terms.html): Licensing, billing, cancellation and compatibility.
 - [Support](mailto:support@shift-beat.com)
