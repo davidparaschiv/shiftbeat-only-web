@@ -353,9 +353,24 @@ dialog::backdrop { background: #010407d9; backdrop-filter: blur(7px); }
   .subscription-plan { padding-right: 0; }
 }
 @media (max-width: 560px) {
-  .stage { padding-block: 46px 38px; gap: 34px; }
-  h1 { font-size: clamp(18.15px, 5.83vw, 29.7px); }
-  .lead { font-size: 15px; line-height: 1.52; margin: 17px auto 23px; max-width: 39ch; }
+  header { background: transparent; border-bottom: 0; }
+  .bar { height: 60px; }
+  header .logo { min-width: 44px; min-height: 44px; }
+  header .logo span { display: none; }
+  /* The cover carries the wordmark. Fade its edges into the page background. */
+  #top::before {
+    content: "";
+    display: block;
+    height: clamp(47vw, 23svh, 51vw);
+    margin-top: -8px;
+    background:
+      linear-gradient(90deg, var(--bg), #06090ed9 2%, #06090e4d 7%, transparent 13% 87%, #06090e4d 93%, #06090ed9 98%, var(--bg)),
+      linear-gradient(var(--bg), #06090ee8 6%, #06090e94 15%, #06090e25 29%, transparent 38% 62%, #06090e25 71%, #06090e94 85%, #06090ee8 94%, var(--bg)),
+      url("assets/cover-shift-beat.webp") center / 106% auto no-repeat;
+  }
+  .stage { padding-block: 14px 38px; gap: 24px; }
+  h1 { font-size: clamp(17.5px, 5.55vw, 28px); letter-spacing: -.043em; line-height: 1.16; }
+  .lead { font-size: 15px; line-height: 1.52; margin: 14px auto 20px; max-width: 39ch; }
   .trial { font-size: 13px; margin-top: 13px; }
   .primary,.listen { min-height: 50px; border-radius: 10px; font-size: 14px; padding-inline: 14px; gap: 7px; }
   .player { --pad: 16px; border-radius: 17px; }
