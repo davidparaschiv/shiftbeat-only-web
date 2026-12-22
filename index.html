@@ -3,23 +3,25 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Find transition hot cues and export playlists to Serato and rekordbox with SHIFT Beat for Mac and Windows. Free for 7 days, then €25/month." />
+    <meta name="description" content="Find DJ transition points with AI, preview mixes with effects, and sync hot cues and playlists to Serato or rekordbox. Free for 7 days, then €25/month." />
     <meta name="theme-color" content="#060b0f" />
-    <title>SHIFT Beat for Mac and Windows | Find your next DJ transition</title>
+    <title>SHIFT Beat | AI DJ Transition Generator for Mac and Windows</title>
     <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
     <link rel="apple-touch-icon" href="assets/shiftbeat-icon.png" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://shift-beat.com/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="SHIFT Beat" />
-    <meta property="og:title" content="SHIFT Beat for Mac and Windows — Find your next transition" />
-    <meta property="og:description" content="Find transition hot cues and export playlists to Serato and rekordbox with SHIFT Beat for Mac and Windows. Free for 7 days, then €25/month." />
+    <meta property="og:title" content="SHIFT Beat | AI DJ Transition Generator for Mac and Windows" />
+    <meta property="og:description" content="Find DJ transition points with AI, preview mixes with effects, and sync hot cues and playlists to Serato or rekordbox. Free for 7 days, then €25/month." />
     <meta property="og:url" content="https://shift-beat.com/" />
     <meta property="og:image" content="https://shift-beat.com/assets/social-card-desktop.png" />
+    <meta property="og:image:width" content="1731" />
+    <meta property="og:image:height" content="909" />
     <meta property="og:image:alt" content="SHIFT Beat — offline DJ transition analysis for Mac and Windows" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="SHIFT Beat for Mac and Windows — Find your next transition" />
-    <meta name="twitter:description" content="Find transition hot cues and export playlists to Serato and rekordbox with SHIFT Beat for Mac and Windows. Free for 7 days, then €25/month." />
+    <meta name="twitter:title" content="SHIFT Beat | AI DJ Transition Generator for Mac and Windows" />
+    <meta name="twitter:description" content="Find DJ transition points with AI, preview mixes with effects, and sync hot cues and playlists to Serato or rekordbox. Free for 7 days, then €25/month." />
     <meta name="twitter:image" content="https://shift-beat.com/assets/social-card-desktop.png" />
     <meta name="twitter:image:alt" content="SHIFT Beat — offline DJ transition analysis for Mac and Windows" />
     <script type="application/ld+json">
@@ -34,7 +36,16 @@
           "https://github.com/davidparaschiv/shiftbeat-only-web/releases/latest/download/SHIFT-Beat-Windows-10-11-x64.msi"
         ],
         "applicationCategory": "MultimediaApplication",
-        "description": "Find transition hot cues and export playlists to Serato and rekordbox with SHIFT Beat for Mac and Windows. Free for 7 days, then €25/month.",
+        "applicationSubCategory": "DJ transition generator",
+        "description": "SHIFT Beat uses AI to find DJ transition points in your local music library. It supports GPU acceleration on compatible Macs. Preview mixes with effects and export hot cues and playlists to Serato or rekordbox. Try it free for 7 days, then subscribe for €25 per month.",
+        "image": "https://shift-beat.com/assets/shiftbeat-icon.png",
+        "screenshot": [
+          "https://shift-beat.com/assets/app-transitions.webp",
+          "https://shift-beat.com/assets/app-library.webp",
+          "https://shift-beat.com/assets/app-saved-library.webp",
+          "https://shift-beat.com/assets/app-export.webp"
+        ],
+        "license": "https://shift-beat.com/terms.html",
         "offers": [
           {
             "@type": "Offer",
@@ -46,20 +57,20 @@
           },
           {
             "@type": "Offer",
+            "name": "Monthly subscription",
+            "url": "https://shift-beat.com/#pricing",
             "price": "25",
             "priceCurrency": "EUR",
-            "description": "Monthly subscription. EUR 25 per month. Cancel anytime."
+            "description": "€25 per month after the trial. Cancel anytime."
           }
         ],
         "featureList": [
-          "Playlist metadata export to Serato and rekordbox",
-          "Analyze MP3, AIF/AIFF, FLAC, WAV, and AAC files from your local library",
-          "Find entry and exit points with beat and downbeat detection",
-          "Find transitions that build, maintain, or release energy",
-          "Preview transitions with Bass Swap, Filter Sweep, and Loop Build",
-          "Reopen saved analysis without rescanning your music",
-          "Sync hot cues and playlists with Serato and rekordbox",
-          "Rank OUT and IN hot cue pairs by beat-level energy, harmonic similarity, beat regularity, and tempo compatibility"
+          "Detect entry and exit hot cues using AI and GPU acceleration on supported Macs",
+          "Analyze local MP3, AIF/AIFF, FLAC, WAV and AAC files on your computer",
+          "Rank track matches by energy using Drop Beat, Maintain or Release Tension",
+          "Preview transitions with Bass Swap, Filter Sweep and Loop Build",
+          "Reopen saved libraries and scan only newly added tracks",
+          "Export hot cues and playlist metadata to Serato and rekordbox"
         ],
         "@id": "https://shift-beat.com/#app",
         "subjectOf": {
@@ -67,9 +78,20 @@
         }
       }
     </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": "https://shift-beat.com/#website",
+        "url": "https://shift-beat.com/",
+        "name": "SHIFT Beat",
+        "inLanguage": "en",
+        "about": { "@id": "https://shift-beat.com/#app" }
+      }
+    </script>
     <link rel="preload" href="assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=desktop-downloads-1" />
-    <script src="app.js?v=desktop-downloads-1" defer></script>
+    <link rel="stylesheet" href="styles.css?v=subscription-link-2" />
+    <script src="app.js?v=subscription-link-1" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#top">Skip to content</a>
@@ -87,10 +109,6 @@
           <a href="algorithm.html">Our algorithm</a>
           <a href="#pricing">Pricing</a>
         </nav>
-        <a class="download-shortcut compact" href="#download">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
-          <span>Download</span>
-        </a>
       </div>
     </header>
 
@@ -99,7 +117,7 @@
         <canvas id="ribbons" aria-hidden="true"></canvas>
         <div class="wrap stage">
           <div class="pitch">
-            <h1 id="headline">Find your next<br /><em>viral transition.</em></h1>
+            <h1 id="headline"><span>DJ transitions generator using</span> <em>GPU-enabled AI detection engine</em></h1>
             <p class="lead">Match tracks from your library, preview transitions with effects, and sync hot cues and playlists to Serato or rekordbox.</p>
             <div class="actions">
               <a class="download-shortcut primary" href="#download" aria-label="Download SHIFT Beat for Mac or Windows">
@@ -111,7 +129,7 @@
                 <span>Hear demo</span>
               </button>
             </div>
-            <p class="trial"><span>7-day free trial</span> <i>·</i> No credit card required</p>
+            <p class="trial">7-day free trial</p>
           </div>
           <section class="player" aria-label="Audio demo">
             <div class="player-title">
@@ -181,8 +199,44 @@
         </div>
       </div>
 
-      <section class="wrap features" id="features" aria-labelledby="feature-title">
-        <h2 id="feature-title">See SHIFT Beat in action</h2>
+      <section class="mission" id="mission" aria-labelledby="mission-title">
+        <img src="assets/mission.webp" alt="" loading="lazy" decoding="async" />
+        <div class="mission-copy">
+          <h2 id="mission-title">Our mission</h2>
+          <p>We built SHIFT Beat to help DJs hear new connections between tracks they know by heart. We find the cue points. You decide what the room needs next.</p>
+        </div>
+      </section>
+
+      <hr aria-hidden="true" />
+      <section class="wrap features" id="features" aria-labelledby="features-title">
+        <h2 id="features-title">Features</h2>
+        <div class="feature-grid">
+          <article>
+            <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 13h3l2-5 3 10 3-10 2 5h3"/><path class="feature-icon-accent" d="M5 5v3m14 8v3"/><circle class="feature-icon-accent" cx="5" cy="4" r="1"/><circle class="feature-icon-accent" cx="19" cy="20" r="1"/></svg></div>
+            <h3>Entry &amp; exit points</h3>
+            <p>Find where to mix out of one track and bring in the next. Analyze MP3, AIF/AIFF, FLAC, WAV, and AAC files.</p>
+          </article>
+          <article>
+            <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V4m0 16h16"/><path class="feature-icon-accent" d="m7 15 4-5 3 2 5-6m-4 0h4v4"/></svg></div>
+            <h3>Match by energy</h3>
+            <p>Choose whether to build, maintain, or release tension, then browse ranked matches from your library.</p>
+          </article>
+          <article>
+            <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h6m4 0h6M4 12h10m4 0h2M4 17h3m4 0h9"/><circle class="feature-icon-accent" cx="12" cy="7" r="2"/><circle class="feature-icon-accent" cx="16" cy="12" r="2"/><circle class="feature-icon-accent" cx="9" cy="17" r="2"/></svg></div>
+            <h3>Preview with Effects</h3>
+            <p>Hear how Bass Swap, Filter Sweep, and Loop Build sound on a transition before you play it live.</p>
+          </article>
+          <article>
+            <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11 5H5v14h14v-6M8 9h3m-3 4h3m-3 3h7"/><path class="feature-icon-accent" d="M15 5h5v5m0-5-7 7"/></svg></div>
+            <h3>Save &amp; export</h3>
+            <p>Reuse your analyzed library and export hotcues and playlist metadata to Serato and rekordbox.</p>
+          </article>
+        </div>
+      </section>
+
+      <hr aria-hidden="true" />
+      <section class="wrap gallery" aria-labelledby="gallery-title">
+        <h2 id="gallery-title">See SHIFT Beat in action</h2>
         <div class="tour">
           <div class="steps">
             <button type="button" aria-pressed="true" data-shot="transitions">
@@ -202,13 +256,13 @@
               <span>Take your playlist and hot cues into Serato or rekordbox.</span>
             </button>
           </div>
-          <button type="button" class="screenshot" aria-label="Enlarge app screenshot">
+          <div class="screenshot">
             <img id="shot" src="assets/app-transitions.webp" width="2830" height="1538" alt="Ranked track matches with cue times and a preview button" loading="lazy" />
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg>
-          </button>
+          </div>
         </div>
       </section>
 
+      <hr aria-hidden="true" />
       <section class="wrap download" id="download" aria-labelledby="download-title">
         <h2 id="download-title">Try SHIFT Beat free for 7 days</h2>
         <p class="requirements"><span>macOS 15+ (Apple silicon or Intel)</span> <span>Windows 10+ (x64)</span></p>
@@ -234,7 +288,7 @@
               <h3 class="plans-title" id="plans-title">Subscribe to SHIFT Beat</h3>
             </div>
             <p class="subscription-price"><strong>€25</strong> <span>per month</span></p>
-            <p class="subscription-terms">Cancel anytime</p>
+            <a class="subscription-terms" href="https://billing.stripe.com/p/login/cNi9AM5Rm95q5wxa2d28800" aria-label="Cancel anytime or manage your subscription in Stripe">Cancel anytime</a>
           </div>
 
           <form class="purchase-form" id="purchase-form" novalidate>
@@ -245,11 +299,6 @@
             </div>
             <p class="purchase-status" id="purchase-status" role="status" aria-live="polite"></p>
           </form>
-
-          <div class="subscription-management">
-            <p>Update payment details or cancel using your payment email.</p>
-            <a class="subscription-manage-link" href="https://billing.stripe.com/p/login/cNi9AM5Rm95q5wxa2d28800">Manage subscription</a>
-          </div>
         </section>
       </section>
     </main>
@@ -259,10 +308,6 @@
       <a href="terms.html">Terms</a>
       <p>© <span id="year"></span> SHIFT Beat</p>
     </footer>
-    <dialog id="zoom" aria-label="App screenshot">
-      <button type="button" class="close" aria-label="Close">×</button>
-      <div class="pan"><img alt="" /></div>
-    </dialog>
     <dialog id="send" aria-labelledby="send-title">
       <button type="button" class="close" aria-label="Close">×</button>
       <img src="assets/shiftbeat-icon.png" alt="" width="50" height="50" />

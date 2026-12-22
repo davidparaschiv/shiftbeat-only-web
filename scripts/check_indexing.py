@@ -71,13 +71,15 @@ def check_files(root, origin):
             expected[url] = relative
     require(set(urls) == set(expected) and len(urls) == len(expected),
             'Sitemap must match all existing indexable pages, without duplicates')
+    require((root / 'llms.txt').read_text(encoding='utf-8').strip(), 'Empty llms.txt')
     resource_paths = [
         '/' + resource.relative_to(root).as_posix()
         for resource in sorted(root.glob('*')) + sorted((root / 'assets').rglob('*'))
-        if resource.is_file() and resource.suffix in ('.css', '.js', '.png', '.svg', '.webp')
+        if resource.is_file() and resource.suffix in ('.css', '.js', '.png', '.svg', '.webp', '.jpg', '.woff2', '.mp3')
     ]
-    for url in [*urls, *(origin + path for path in resource_paths)]:
-        require(crawler.can_fetch('Googlebot', url), f'Crawler blocked: {url}')
+    for url in [*urls, origin + '/llms.txt', *(origin + path for path in resource_paths)]:
+        for bot in ('Googlebot', 'bingbot', 'OAI-SearchBot'):
+            require(crawler.can_fetch(bot, url), f'{bot} blocked: {url}')
     print(f'PASS local: robots rules, XML namespace, {len(urls)} canonical pages, public resources.')
     return expected
 
@@ -90,6 +92,7 @@ def fetch(url, method):
 
 def check_live(root, pages, origin):
     files = {'/robots.txt': ('robots.txt', 'text/plain'),
+             '/llms.txt': ('llms.txt', 'text/plain'),
              '/sitemap.xml': ('sitemap.xml', 'application/xml')}
     files.update({urllib.parse.urlsplit(url).path: (name, 'text/html')
                   for url, name in pages.items()})

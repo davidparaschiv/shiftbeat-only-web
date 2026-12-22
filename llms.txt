@@ -1,13 +1,24 @@
 # SHIFT Beat
 
-> Offline DJ transition analysis for macOS 15+ (Apple silicon or Intel) and Windows 10+ (x64).
+> SHIFT Beat is an AI DJ transition generator for Mac and Windows. It helps DJs discover ways to mix tracks they already own by finding entry and exit hot cues in their local music library.
 
-- [Home](https://shift-beat.com/): Features, pricing and release availability.
-- [Download for Mac](https://github.com/davidparaschiv/shiftbeat-only-web/releases/latest/download/SHIFT.Beat.dmg)
-- [Download for Windows x64](https://github.com/davidparaschiv/shiftbeat-only-web/releases/latest/download/SHIFT-Beat-Windows-10-11-x64.msi)
-- [Our Algorithm](https://shift-beat.com/algorithm.html): How SHIFT Beat scores OUT and IN hot cue pairs, with different objectives for Drop Beat, Release Tension, and Maintain.
-- [Terms](https://shift-beat.com/terms.html): Terms of Service.
+SHIFT Beat analyzes music on the user's computer. GPU acceleration is available on supported Macs. The app runs on macOS 15 or later (Apple silicon or Intel) and Windows 10 or later (x64).
 
-Analyzes local MP3, AIF/AIFF, FLAC, WAV, and AAC tracks for entry and exit points. Find transitions that build, maintain, or release energy and preview them with effects. Supports playlist metadata export to Serato and rekordbox, saved libraries, handoff previews and CSV, JSON and rekordbox XML exports. Results are suggestions based on audio analysis.
+A 7-day free trial is available on both platforms. Continued use requires a €25 monthly subscription. Subscribers can cancel anytime.
 
-Start a 7-day free trial on Mac or Windows. Continued use after the trial requires a paid subscription. Pricing: EUR 25 per month. Support: support@shift-beat.com.
+## Product
+
+- [SHIFT Beat](https://shift-beat.com/): Listen to the 10-second transition demo and explore the app.
+- [Our mission](https://shift-beat.com/#mission): SHIFT Beat finds cue points and leaves the choice of the next track to the DJ.
+- [Features](https://shift-beat.com/#features): Analyze local MP3, AIF/AIFF, FLAC, WAV and AAC tracks. Match tracks by energy and preview transitions with Bass Swap, Filter Sweep and Loop Build.
+- [See SHIFT Beat in action](https://shift-beat.com/#gallery-title): Compare ranked tracks, reopen saved libraries, scan newly added tracks and export hot cues and playlist metadata to Serato and rekordbox.
+- [How the algorithm works](https://shift-beat.com/algorithm.html): SHIFT Beat scores OUT and IN hot cue pairs using energy, harmonic similarity, beat regularity and tempo. Drop Beat favors a sustained arrival, Maintain keeps the groove steady and Release Tension favors a sustained decrease in energy or rhythmic density.
+
+## Downloads and support
+
+- [Free trial and downloads](https://shift-beat.com/#download): Get the latest installer for Mac or Windows.
+- [Mac installer](https://github.com/davidparaschiv/shiftbeat-only-web/releases/latest/download/SHIFT.Beat.dmg)
+- [Windows x64 installer](https://github.com/davidparaschiv/shiftbeat-only-web/releases/latest/download/SHIFT-Beat-Windows-10-11-x64.msi)
+- [Monthly subscription](https://shift-beat.com/#pricing): Subscribe or use the “Cancel anytime” link to manage an existing subscription in Stripe.
+- [Terms of Service](https://shift-beat.com/terms.html): Licensing, billing, cancellation and compatibility.
+- [Support](mailto:support@shift-beat.com)

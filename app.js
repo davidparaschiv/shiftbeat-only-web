@@ -28,7 +28,7 @@ function updateSubmit() {
 
 const paymentResult = new URLSearchParams(window.location.search).get('payment');
 if (paymentResult === 'success') setPurchaseStatus('Payment received. Your license is being sent by email.', 'success');
-else if (paymentResult === 'already-active') setPurchaseStatus('You already have a subscription active. Check manage subscription.', 'success');
+else if (paymentResult === 'already-active') setPurchaseStatus('You already have a subscription active. Select “Cancel anytime” to manage it in Stripe.', 'success');
 else if (paymentResult === 'cancelled') setPurchaseStatus('Payment cancelled. You were not charged.', 'neutral');
 
 purchaseForm.addEventListener('submit', async (event) => {
@@ -66,7 +66,7 @@ const linkStatus = document.querySelector('#link-status');
 const shareButton = document.querySelector('#share');
 
 const installers = document.querySelector('#installers');
-const shortcuts = document.querySelectorAll('.download-shortcut');
+const heroDownload = document.querySelector('.download-shortcut');
 const sendLink = document.querySelector('#send-link');
 
 if (mobileDevice) {
@@ -81,12 +81,9 @@ if (mobileDevice) {
     sendDialog.showModal();
   }
   sendLink.addEventListener('click', showDownloadLink);
-  shortcuts.forEach(link => {
-    link.setAttribute('aria-haspopup', 'dialog');
-    if (link.classList.contains('compact')) link.querySelector('span').textContent = 'Get link';
-    else link.setAttribute('aria-label', 'Get the download link for Mac & Windows');
-    link.addEventListener('click', showDownloadLink);
-  });
+  heroDownload.setAttribute('aria-haspopup', 'dialog');
+  heroDownload.setAttribute('aria-label', 'Get the download link for Mac & Windows');
+  heroDownload.addEventListener('click', showDownloadLink);
 } else {
   // Unknown systems and browsers without JavaScript keep the two static choices.
   const platform = navigator.userAgentData?.platform || navigator.userAgent;
@@ -95,14 +92,10 @@ if (mobileDevice) {
   if (preferred) {
     installers.prepend(preferred);
     preferred.nextElementSibling.classList.remove('primary');
-    shortcuts.forEach(link => {
-      link.href = preferred.href;
-      link.classList.add('release-download');
-      link.setAttribute('aria-label', preferred.textContent.trim());
-      if (!link.classList.contains('compact')) {
-        link.replaceChildren(...preferred.cloneNode(true).children);
-      }
-    });
+    heroDownload.href = preferred.href;
+    heroDownload.classList.add('release-download');
+    heroDownload.setAttribute('aria-label', preferred.textContent.trim());
+    heroDownload.replaceChildren(...preferred.cloneNode(true).children);
   }
 }
 
@@ -154,14 +147,6 @@ steps.forEach(step => {
     shot.src = 'assets/app-' + step.dataset.shot + '.webp';
     shot.alt = step.querySelector('strong').textContent;
   });
-});
-const zoom = document.querySelector('#zoom');
-document.querySelector('.screenshot').addEventListener('click', () => {
-  const full = zoom.querySelector('img');
-  full.src = shot.src;
-  full.alt = shot.alt;
-  zoom.showModal();
-  zoom.querySelector('.pan').scrollLeft = 0;
 });
 document.querySelectorAll('dialog').forEach(dialog => {
   dialog.querySelector('.close').addEventListener('click', () => dialog.close());
