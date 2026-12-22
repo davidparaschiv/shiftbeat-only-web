@@ -3,33 +3,38 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Find transition hot cues and export playlists to Serato and rekordbox with SHIFT Beat for Mac. Free for 7 days, then €25/month." />
+    <meta name="description" content="Find transition hot cues and export playlists to Serato and rekordbox with SHIFT Beat for Mac and Windows. Free for 7 days, then €25/month." />
     <meta name="theme-color" content="#060b0f" />
-    <title>SHIFT Beat for Mac | Find your next DJ transition</title>
+    <title>SHIFT Beat for Mac and Windows | Find your next DJ transition</title>
     <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
     <link rel="apple-touch-icon" href="assets/shiftbeat-icon.png" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://shift-beat.com/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="SHIFT Beat" />
-    <meta property="og:title" content="SHIFT Beat — Find your next transition" />
-    <meta property="og:description" content="Find transition hot cues and export playlists to Serato and rekordbox with SHIFT Beat for Mac. Free for 7 days, then €25/month." />
+    <meta property="og:title" content="SHIFT Beat for Mac and Windows — Find your next transition" />
+    <meta property="og:description" content="Find transition hot cues and export playlists to Serato and rekordbox with SHIFT Beat for Mac and Windows. Free for 7 days, then €25/month." />
     <meta property="og:url" content="https://shift-beat.com/" />
-    <meta property="og:image" content="https://shift-beat.com/assets/social-card.png" />
-    <meta property="og:image:alt" content="SHIFT Beat — offline transition analysis for Mac" />
+    <meta property="og:image" content="https://shift-beat.com/assets/social-card-desktop.png" />
+    <meta property="og:image:alt" content="SHIFT Beat — offline DJ transition analysis for Mac and Windows" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="SHIFT Beat — Find your next transition" />
-    <meta name="twitter:description" content="Find transition hot cues and export playlists to Serato and rekordbox with SHIFT Beat for Mac. Free for 7 days, then €25/month." />
-    <meta name="twitter:image" content="https://shift-beat.com/assets/social-card.png" />
+    <meta name="twitter:title" content="SHIFT Beat for Mac and Windows — Find your next transition" />
+    <meta name="twitter:description" content="Find transition hot cues and export playlists to Serato and rekordbox with SHIFT Beat for Mac and Windows. Free for 7 days, then €25/month." />
+    <meta name="twitter:image" content="https://shift-beat.com/assets/social-card-desktop.png" />
+    <meta name="twitter:image:alt" content="SHIFT Beat — offline DJ transition analysis for Mac and Windows" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
         "name": "SHIFT Beat",
         "url": "https://shift-beat.com/",
-        "operatingSystem": "macOS 15 or newer",
+        "operatingSystem": ["macOS 15 or newer (Apple silicon or Intel)", "Windows 10 or newer (x64)"],
+        "downloadUrl": [
+          "https://github.com/davidparaschiv/shiftbeat-only-web/releases/latest/download/SHIFT.Beat.dmg",
+          "https://github.com/davidparaschiv/shiftbeat-only-web/releases/latest/download/SHIFT-Beat-Windows-10-11-x64.msi"
+        ],
         "applicationCategory": "MultimediaApplication",
-        "description": "Find transition hot cues and export playlists to Serato and rekordbox with SHIFT Beat for Mac. Free for 7 days, then €25/month.",
+        "description": "Find transition hot cues and export playlists to Serato and rekordbox with SHIFT Beat for Mac and Windows. Free for 7 days, then €25/month.",
         "offers": [
           {
             "@type": "Offer",
@@ -37,7 +42,7 @@
             "price": "0",
             "priceCurrency": "EUR",
             "url": "https://shift-beat.com/#download",
-            "description": "Start a free 7-day trial in the Mac app. Continued use requires a paid subscription."
+            "description": "Start a free 7-day trial on Mac or Windows. Continued use requires a paid subscription."
           },
           {
             "@type": "Offer",
@@ -63,8 +68,8 @@
       }
     </script>
     <link rel="preload" href="assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=20261220-demo" />
-    <script src="app.js?v=20261220-demo" defer></script>
+    <link rel="stylesheet" href="styles.css?v=desktop-downloads-1" />
+    <script src="app.js?v=desktop-downloads-1" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#top">Skip to content</a>
@@ -82,7 +87,7 @@
           <a href="algorithm.html">Our algorithm</a>
           <a href="#pricing">Pricing</a>
         </nav>
-        <a class="release-download compact" href="https://github.com/davidparaschiv/shiftbeat-only-web/releases/latest/download/SHIFT.Beat.dmg">
+        <a class="download-shortcut compact" href="#download">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
           <span>Download</span>
         </a>
@@ -97,9 +102,9 @@
             <h1 id="headline">Find your next<br /><em>viral transition.</em></h1>
             <p class="lead">Match tracks from your library, preview transitions with effects, and sync hot cues and playlists to Serato or rekordbox.</p>
             <div class="actions">
-              <a class="release-download primary" href="https://github.com/davidparaschiv/shiftbeat-only-web/releases/latest/download/SHIFT.Beat.dmg">
-                <svg class="os-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.7 12.8c0-2.7 2.2-4 2.3-4.1-1.3-1.9-3.3-2.1-4-2.1-1.7-.2-3.3 1-4.2 1-.9 0-2.2-1-3.7-1-1.9 0-3.7 1.1-4.7 2.8-2 3.5-.5 8.7 1.4 11.5 1 1.4 2.1 2.9 3.6 2.8 1.4-.1 2-1 3.7-1s2.2 1 3.7 1c1.5 0 2.5-1.4 3.5-2.8 1.1-1.6 1.5-3.2 1.6-3.3-.1 0-3.2-1.2-3.2-4.8ZM13.9 4.8c.8-1 1.4-2.4 1.2-3.8-1.2.1-2.7.8-3.6 1.8-.8.9-1.4 2.3-1.2 3.6 1.4.1 2.8-.7 3.6-1.6Z" /></svg>
-                <span>Download for Mac</span>
+              <a class="download-shortcut primary" href="#download" aria-label="Download SHIFT Beat for Mac or Windows">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+                <span>Mac &amp; Windows</span>
               </a>
               <button type="button" class="listen" data-play>
                 <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8Z"/></svg>
@@ -164,11 +169,11 @@
       <div class="compatibility">
         <div class="wrap">
           <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
-            <p>macOS 15+<small>Apple silicon &amp; Intel</small></p></div>
+            <p>macOS 15+<small>Windows 10+ (x64)</small></p></div>
           <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3M9 9h6v6H9z"/></svg>
             <p>GPU acceleration<small>On supported Macs</small></p></div>
           <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3.5 5v6c0 5 4.5 9 8.5 11 4-2 8.5-6 8.5-11V5zM8 12l3 3 5-6"/></svg>
-            <p>Local analysis<small>Your music stays on your Mac</small></p></div>
+            <p>Local analysis<small>Your music stays on your computer</small></p></div>
           <div class="integrations">
             <span><img src="assets/serato.png" alt="" width="28" height="28"/>Serato</span>
             <span><img src="assets/rekordbox.png" alt="" width="26" height="26"/>rekordbox</span>
@@ -206,11 +211,21 @@
 
       <section class="wrap download" id="download" aria-labelledby="download-title">
         <h2 id="download-title">Try SHIFT Beat free for 7 days</h2>
-        <p>Start your free trial in the Mac app. No credit card required.</p>
-        <a class="release-download primary" href="https://github.com/davidparaschiv/shiftbeat-only-web/releases/latest/download/SHIFT.Beat.dmg">
-          <svg class="os-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.7 12.8c0-2.7 2.2-4 2.3-4.1-1.3-1.9-3.3-2.1-4-2.1-1.7-.2-3.3 1-4.2 1-.9 0-2.2-1-3.7-1-1.9 0-3.7 1.1-4.7 2.8-2 3.5-.5 8.7 1.4 11.5 1 1.4 2.1 2.9 3.6 2.8 1.4-.1 2-1 3.7-1s2.2 1 3.7 1c1.5 0 2.5-1.4 3.5-2.8 1.1-1.6 1.5-3.2 1.6-3.3-.1 0-3.2-1.2-3.2-4.8ZM13.9 4.8c.8-1 1.4-2.4 1.2-3.8-1.2.1-2.7.8-3.6 1.8-.8.9-1.4 2.3-1.2 3.6 1.4.1 2.8-.7 3.6-1.6Z" /></svg>
-          <span>Download for Mac</span>
-        </a>
+        <p class="requirements"><span>macOS 15+ (Apple silicon or Intel)</span> <span>Windows 10+ (x64)</span></p>
+        <div id="installers">
+          <a class="release-download primary" id="download-mac" href="https://github.com/davidparaschiv/shiftbeat-only-web/releases/latest/download/SHIFT.Beat.dmg">
+            <svg class="os-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.7 12.8c0-2.7 2.2-4 2.3-4.1-1.3-1.9-3.3-2.1-4-2.1-1.7-.2-3.3 1-4.2 1-.9 0-2.2-1-3.7-1-1.9 0-3.7 1.1-4.7 2.8-2 3.5-.5 8.7 1.4 11.5 1 1.4 2.1 2.9 3.6 2.8 1.4-.1 2-1 3.7-1s2.2 1 3.7 1c1.5 0 2.5-1.4 3.5-2.8 1.1-1.6 1.5-3.2 1.6-3.3-.1 0-3.2-1.2-3.2-4.8ZM13.9 4.8c.8-1 1.4-2.4 1.2-3.8-1.2.1-2.7.8-3.6 1.8-.8.9-1.4 2.3-1.2 3.6 1.4.1 2.8-.7 3.6-1.6Z" /></svg>
+            <span>Download for Mac</span>
+          </a>
+          <a class="release-download primary" id="download-windows" href="https://github.com/davidparaschiv/shiftbeat-only-web/releases/latest/download/SHIFT-Beat-Windows-10-11-x64.msi">
+            <svg class="os-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2h9.25v9.25H2zM12.75 2H22v9.25h-9.25zM2 12.75h9.25V22H2zM12.75 12.75H22V22h-9.25z"/></svg>
+            <span>Download for Windows</span>
+          </a>
+        </div>
+        <button type="button" id="send-link" class="primary" aria-haspopup="dialog" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+          Get download link
+        </button>
         <div id="pricing"></div>
         <section class="subscription-panel" aria-labelledby="plans-title">
           <div class="subscription-plan">
@@ -250,13 +265,27 @@
     </dialog>
     <dialog id="send" aria-labelledby="send-title">
       <button type="button" class="close" aria-label="Close">×</button>
-      <h2 id="send-title">Get SHIFT Beat on your Mac</h2>
-      <p>Send yourself the download link and open it on a Mac running macOS 15 or later.</p>
-      <a id="email-link" class="primary" href="mailto:?subject=SHIFT%20Beat%20for%20Mac&amp;body=Download%20SHIFT%20Beat%20on%20your%20Mac%20and%20try%20it%20free%20for%207%20days.%0A%0Ahttps%3A%2F%2Fshift-beat.com%2F%23download">Email myself the link</a>
-      <button type="button" id="share" hidden>Share link</button>
-      <button type="button" id="copy">Copy link</button>
+      <img src="assets/shiftbeat-icon.png" alt="" width="50" height="50" />
+      <h2 id="send-title">Download SHIFT Beat</h2>
+      <p>Open this link on your Mac or Windows PC to start your 7-day free trial.</p>
+      <a id="email-link" class="primary" href="mailto:?subject=SHIFT%20Beat%20for%20Mac%20and%20Windows&amp;body=Download%20SHIFT%20Beat%20for%20Mac%20or%20Windows%20and%20start%20your%207-day%20free%20trial.%0A%0Ahttps%3A%2F%2Fshift-beat.com%2F%23download">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg>
+        Email download link
+      </a>
+      <div class="link-actions">
+        <button type="button" id="copy">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/></svg>
+          Copy link
+        </button>
+        <button type="button" id="share" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M6 10H4v11h16V10h-2"/></svg>
+          Share link
+        </button>
+      </div>
       <p id="link-status" role="status"></p>
-      <a class="release-download direct" href="https://github.com/davidparaschiv/shiftbeat-only-web/releases/latest/download/SHIFT.Beat.dmg">Download the .dmg here</a>
+      <details>
+        <summary>View installers</summary>
+      </details>
     </dialog>
   </body>
 </html>

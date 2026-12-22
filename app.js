@@ -65,24 +65,55 @@ const downloadLink = 'https://shift-beat.com/#download';
 const linkStatus = document.querySelector('#link-status');
 const shareButton = document.querySelector('#share');
 
-document.querySelectorAll('.release-download').forEach(link => {
-  if (mobileDevice && !link.classList.contains('direct')) {
-    link.querySelector('span').textContent = link.classList.contains('compact') ? 'Get link' : 'Send to Mac';
-    link.setAttribute('aria-haspopup', 'dialog');
-    link.addEventListener('click', event => {
-      event.preventDefault();
-      linkStatus.textContent = '';
-      sendDialog.showModal();
-    });
-  } else {
-    link.addEventListener('click', () => record('downloads'));
+const installers = document.querySelector('#installers');
+const shortcuts = document.querySelectorAll('.download-shortcut');
+const sendLink = document.querySelector('#send-link');
+
+if (mobileDevice) {
+  // Share one permanent page link. Keep direct installers available on request.
+  const choices = sendDialog.querySelector('details');
+  choices.append(installers);
+  sendLink.hidden = false;
+  function showDownloadLink(event) {
+    event.preventDefault();
+    linkStatus.textContent = '';
+    choices.open = false;
+    sendDialog.showModal();
   }
+  sendLink.addEventListener('click', showDownloadLink);
+  shortcuts.forEach(link => {
+    link.setAttribute('aria-haspopup', 'dialog');
+    if (link.classList.contains('compact')) link.querySelector('span').textContent = 'Get link';
+    else link.setAttribute('aria-label', 'Get the download link for Mac & Windows');
+    link.addEventListener('click', showDownloadLink);
+  });
+} else {
+  // Unknown systems and browsers without JavaScript keep the two static choices.
+  const platform = navigator.userAgentData?.platform || navigator.userAgent;
+  const preferred = /Windows/i.test(platform) ? document.querySelector('#download-windows')
+    : /Macintosh|Mac OS|macOS/i.test(platform) ? document.querySelector('#download-mac') : null;
+  if (preferred) {
+    installers.prepend(preferred);
+    preferred.nextElementSibling.classList.remove('primary');
+    shortcuts.forEach(link => {
+      link.href = preferred.href;
+      link.classList.add('release-download');
+      link.setAttribute('aria-label', preferred.textContent.trim());
+      if (!link.classList.contains('compact')) {
+        link.replaceChildren(...preferred.cloneNode(true).children);
+      }
+    });
+  }
+}
+
+document.querySelectorAll('.release-download').forEach(link => {
+  link.addEventListener('click', () => record('downloads'));
 });
 
 shareButton.hidden = !navigator.share;
 shareButton.addEventListener('click', async () => {
   try {
-    await navigator.share({ title: 'SHIFT Beat for Mac', url: downloadLink });
+    await navigator.share({ title: 'SHIFT Beat for Mac and Windows', url: downloadLink });
   } catch (error) {
     if (error.name !== 'AbortError') linkStatus.textContent = 'Copy the link to share it.';
   }
@@ -90,7 +121,7 @@ shareButton.addEventListener('click', async () => {
 document.querySelector('#copy').addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText(downloadLink);
-    linkStatus.textContent = 'Link copied';
+    linkStatus.textContent = 'Download link copied.';
   } catch {
     linkStatus.textContent = downloadLink;
     const selection = window.getSelection();

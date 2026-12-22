@@ -125,18 +125,57 @@ h1 em { font-style: normal; color: transparent; background: var(--gradient); bac
 .screenshot svg { position: absolute; bottom: 12px; right: 12px; background: #111c25; width: 36px; height: 36px; padding: 8px; border: 1px solid #ffffff30; border-radius: 8px; }
 .download { border-top: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; }
 .download > p { text-align: center; color: var(--muted); margin: 18px 0 24px; }
+.requirements span { display: block; }
+#installers { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+#installers .release-download:not(.primary),#send .release-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  gap: 8px;
+  color: var(--cyan);
+  font-size: 14px;
+  font-weight: 550;
+  background: none;
+  box-shadow: none;
+  padding: 0;
+}
+#installers .release-download:not(.primary) svg,#send .release-download svg { width: 16px; height: 16px; }
+#installers .release-download:not(.primary):hover,#send .release-download:hover { color: var(--text); }
+@media (min-width: 600px) {
+  .requirements span { display: inline; }
+  .requirements span + span::before { content: "·"; padding: 0 10px; }
+  .download #installers { flex-direction: row; gap: 24px; }
+}
 footer { min-height: 105px; border-top: 1px solid var(--line); gap: 28px; justify-content: center; font-size: 14px; color: var(--muted); }
 footer .logo { margin-right: auto; font-size: 17px; color: var(--text); }
 footer p { font-size: 13px; }
 dialog { background: #10191f; border: 1px solid #ffffff2e; border-radius: 18px; color: var(--text); }
 dialog::backdrop { background: #010407d9; backdrop-filter: blur(7px); }
 .close { position: absolute; top: 9px; right: 10px; z-index: 1; background: #111921eb; border-radius: 50%; width: 40px; height: 40px; font-size: 24px; }
-#send { width: min(420px,93%); padding: 50px 24px 24px; text-align: center; }
-#send h2 { letter-spacing: -.04em; font-size: 23px; }
-#send p { color: #abb8c4; font-size: 15px; margin-block: 12px; }
-#send a,#send button:not(.close) { display: flex; justify-content: center; align-items: center; margin-top: 12px; width: 100%; min-height: 46px; }
-#send button:not(.close) { border: 1px solid #ffffff30; border-radius: 9px; }
-#send .direct { font-size: 14px; color: var(--cyan); }
+#send { width: min(420px, 93%); padding: 28px clamp(16px,5vw,28px) 12px; text-align: center; }
+#send img { display: block; margin: 0 auto 12px; border-radius: 12px; }
+#send h2 { letter-spacing: -.04em; font-size: clamp(21px, 6vw, 25px); }
+#send p { color: #abb8c4; font-size: 15px; margin: 8px 0 20px; text-wrap: balance; }
+#email-link { display: flex; }
+.link-actions { display: flex; gap: 10px; margin-top: 10px; }
+.link-actions button {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  min-height: 46px;
+  border: 1px solid #ffffff30;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 550;
+}
+#send svg { width: 18px; height: 18px; }
+#send #link-status { margin: 0; color: var(--green); font-size: 14px; overflow-wrap: anywhere; }
+#send #link-status:not(:empty) { margin-top: 14px; }
+#send summary { padding: 14px 0; margin-top: 4px; font-size: 14px; color: var(--muted); cursor: pointer; }
+#send #installers { gap: 0; border-top: 1px solid var(--line); padding-top: 6px; }
 #zoom { padding: 0; max-width: 96vw; max-height: 92vh; }
 #zoom .pan { overflow: auto; }
 #zoom img { display: block; width: min(96vw, 1760px); max-height: 90vh; object-fit: contain; }
