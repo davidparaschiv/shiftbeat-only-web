@@ -8,8 +8,10 @@
   const fragment = new URLSearchParams(location.hash.slice(1));
   const confirmationError = fragment.has('error') || fragment.has('error_code') || query.get('confirmation') === 'expired';
   const confirmed = fragment.has('access_token') || query.get('confirmation') === 'received';
-  const payment = query.get('payment');
-  let waiting = payment === 'success' || payment === 'already-active';
+  // A return URL is a one-time notice, never proof of payment or access.
+  let paymentReturn = query.get('payment');
+  let awaitingPayment = false;
+  let existingSubscription = false;
   let registering = query.get('mode') === 'register';
   let busy = false;
   const activationKey = 'shiftbeat.pending.v1';
@@ -106,7 +108,9 @@
     session = null;
     try { localStorage.removeItem(sessionKey); } catch { /* Storage is unavailable. */ }
     credentials.reset();
-    waiting = false;
+    paymentReturn = null;
+    awaitingPayment = false;
+    existingSubscription = false;
     history.replaceState(null, '', 'account.html');
     form();
     notice(message);
@@ -233,10 +237,15 @@
     show('member', 'My account', 'Checking your subscription…');
     $('#membership').hidden = true;
     $('#activation').hidden = true;
+    const returned = paymentReturn;
+    paymentReturn = null;
+    if (location.search) history.replaceState(null, '', 'account.html');
+    if (returned === 'success') awaitingPayment = true;
+    if (returned === 'already-active') existingSubscription = true;
     let state;
     try {
       state = await authenticated('subscription-access');
-      if (waiting && !state.active) {
+      if (returned === 'success' && !state.active) {
         $('#intro').textContent = 'Waiting for Stripe confirmation…';
         for (let attempt = 0; attempt < 4 && !state.active; attempt++) {
           await new Promise(resolve => setTimeout(resolve, 2000));
@@ -249,29 +258,34 @@
       throw error;
     }
     const active = state.active;
-    if (active) waiting = false;
+    if (active) {
+      awaitingPayment = false;
+      existingSubscription = false;
+    }
     const overdue = state.status === 'past_due';
     $('#intro').textContent = state.user.email;
     showActivation(active);
     $('#membership').hidden = Boolean(pending && active);
-    $('#status-pill').textContent = active ? 'Active' : waiting ? 'Pending' : overdue ? 'Past due' :
+    $('#status-pill').textContent = active ? 'Active' : awaitingPayment ? 'Pending' : existingSubscription ? 'Check status' : overdue ? 'Past due' :
       ({canceled:'Canceled', expired:'Expired'})[state.status] || 'Not active';
     $('#status-pill').classList.toggle('active', active);
-    $('#price').hidden = active || waiting || overdue;
+    $('#price').hidden = active || awaitingPayment || existingSubscription || overdue;
     $('#get-app').hidden = !active;
-    $('#checkout').hidden = active || waiting;
-    $('#subscribe').textContent = overdue ? 'Resolve payment' : 'Subscribe for €25/month';
+    $('#checkout').hidden = active || awaitingPayment;
+    $('#subscribe').textContent = existingSubscription ? 'Check Stripe and continue' :
+      overdue ? 'Resolve payment' : 'Subscribe for €25/month';
     if (active) {
       const date = new Date(state.expires_at).toLocaleDateString('en', {dateStyle:'long'});
       $('#plan-copy').textContent = 'Current period ends ' + date + '. To activate a computer, open SHIFT Beat and follow the instructions.';
-    } else if (waiting) {
-      $('#plan-copy').textContent = 'We’re still waiting for confirmation. Refresh your status in a moment. If this continues, contact support before subscribing again.';
+    } else if (awaitingPayment) {
+      $('#plan-copy').textContent = 'We haven’t received payment confirmation yet. Refresh your status in a moment. If you’ve paid and access is still pending, contact support.';
+    } else if (existingSubscription) {
+      $('#plan-copy').textContent = 'Stripe found a subscription for this email, but this account doesn’t have access yet. We’ll only open checkout if Stripe confirms you can subscribe.';
     } else {
       $('#plan-copy').textContent = overdue ? 'Your last payment didn’t go through. Check your billing details with Stripe to restore access.' :
         'Activate one Mac or Windows PC. Your subscription renews monthly until you cancel.';
     }
-    if (!waiting && location.search) history.replaceState(null, '', 'account.html');
-    if (!active && payment === 'cancelled') notice('Checkout cancelled.');
+    if (!active && returned === 'cancelled') notice('Checkout cancelled. You can try again.');
   }
 
   $('#approve').addEventListener('click', () => run(async () => {
@@ -298,13 +312,20 @@
   }));
   $('#refresh').addEventListener('click', () => run(loadAccount));
   $('#subscribe').addEventListener('click', () => run(async () => {
-    notice('Opening Stripe…');
+    notice('Checking your subscription with Stripe…');
     const data = await authenticated('create-checkout', {plan:'monthly'});
     const target = new URL(data.url, location.href);
     if (target.origin === 'https://shift-beat.com' && target.pathname === '/account.html' &&
         target.search === '?payment=already-active') {
-      waiting = true;
-      return loadAccount();
+      // A duplicate-subscription redirect isn't a payment attempt. Recheck
+      // account access once and let the next click check Stripe again.
+      const rechecking = existingSubscription;
+      existingSubscription = true;
+      await loadAccount();
+      if (rechecking && existingSubscription) {
+        notice('Stripe still shows a subscription. Contact support@shift-beat.com for help with access.');
+      }
+      return;
     }
     if (!['https://checkout.stripe.com','https://billing.stripe.com'].includes(target.origin)) {
       throw new Error('Checkout is temporarily unavailable.');
@@ -337,6 +358,6 @@
     if (requestId && !pending) notice('Invalid activation link. Start activation again in the app.', true);
     else if (confirmationError) notice('This link is invalid or expired. Sign in to request a new verification email.', true);
     else if (confirmed) notice('Sign in to continue after email verification.');
-    else if (waiting) notice('Sign in to check your payment status.');
+    else if (paymentReturn === 'success' || paymentReturn === 'already-active') notice('Sign in to check your payment status.');
   }
 })();

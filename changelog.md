@@ -1,5 +1,6 @@
 ## 2026-12-25 — Accounts and desktop activation
 
+- Show a cancellation notice once. Only a successful Checkout return starts payment confirmation polling. An existing subscription triggers an account check and allows a fresh duplicate check through Stripe. Reproduced the stale notice and verified the retry, confirmation and account flows in Chrome with simulated responses. Local indexing and JavaScript syntax checks passed.
 - Added responsive registration, sign-in, email verification, resend, sign-out, session renewal, subscription status and browser approval of desktop activation. The account page is excluded from indexing and included in the deployment file list.
 - Kept downloads public and moved €25 monthly checkout behind verified sign-in. Stripe returns refresh the server status. Updated Terms, structured pricing, descriptions and llms.txt. Removed trial promotion and the public management button.
 - Checked the mobile and desktop layouts in local Chrome, including 320px width. Verified the account flow in Chrome using mocked responses. Local indexing checks passed. No live provider requests or deployment.
