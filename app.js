@@ -1,12 +1,10 @@
-// Keep existing shared links and Stripe returns working after moving the form.
+// Preserve shared download links. Stripe returns are handled by site.js.
 function followDownloadLink() {
   const { hash, search } = location;
-  const payment = new URLSearchParams(search).get('payment');
-  const returning = ['success', 'cancelled', 'already-active'].includes(payment);
-  if (!returning && hash !== '#pricing' && hash !== '#download') return false;
+  if (hash !== '#pricing' && hash !== '#download') return false;
   const target = new URL('download.html', location.href);
   target.search = search;
-  if (returning || hash === '#pricing') target.hash = 'pricing';
+  if (hash === '#pricing') target.hash = 'pricing';
   location.replace(target.href);
   return true;
 }

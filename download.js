@@ -1,56 +1,13 @@
-const purchaseForm = document.querySelector('#purchase-form');
-const purchaseEmail = document.querySelector('#purchase-email');
-const purchaseButton = document.querySelector('#purchase-button');
-const purchaseStatus = document.querySelector('#purchase-status');
-let checkoutBusy = false;
-
-function setPurchaseStatus(message, type = '') {
-  purchaseStatus.textContent = message;
-  purchaseStatus.dataset.type = type;
+function updateAccountLink() {
+  const link = document.querySelector('#start-account');
+  const signedIn = hasSession();
+  link.textContent = signedIn ? 'View my account' : 'Create account';
+  link.href = signedIn ? 'account.html' : 'account.html?mode=register';
+  document.querySelector('#returning-user').hidden = signedIn;
 }
-function updateSubmit() {
-  purchaseButton.disabled = checkoutBusy;
-}
-
-const paymentResult = new URLSearchParams(window.location.search).get('payment');
-if (paymentResult === 'success') setPurchaseStatus('Payment received. Your license is being sent by email.', 'success');
-else if (paymentResult === 'already-active') setPurchaseStatus('You already have a subscription active. Select “Cancel anytime” to manage it in Stripe.', 'success');
-else if (paymentResult === 'cancelled') setPurchaseStatus('Payment cancelled. You were not charged.', 'neutral');
-
-purchaseForm.addEventListener('submit', async (event) => {
-  event.preventDefault();
-  if (purchaseButton.disabled) return;
-  if (!purchaseForm.checkValidity()) { purchaseForm.reportValidity(); return; }
-  checkoutBusy = true;
-  updateSubmit();
-  purchaseButton.setAttribute('aria-busy', 'true');
-  setPurchaseStatus('Opening secure checkout…', 'neutral');
-  try {
-    const response = await fetch(`${supabaseUrl}/functions/v1/create-checkout`, {
-      method: 'POST', headers: { apikey: supabasePublishableKey, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: purchaseEmail.value.trim(), plan: 'monthly' }),
-    });
-    const result = await response.json().catch(() => ({}));
-    if (!response.ok || !result.url) throw new Error(result.error || 'Checkout is temporarily unavailable.');
-    const target = new URL(result.url);
-    if (target.protocol !== 'https:') throw new Error('Invalid checkout address.');
-    window.location.assign(target.href);
-  } catch (error) {
-    setPurchaseStatus(error.message || 'Checkout is temporarily unavailable.', 'error');
-    checkoutBusy = false;
-    purchaseButton.removeAttribute('aria-busy');
-    updateSubmit();
-  }
-});
-updateSubmit();
-window.addEventListener('pageshow', event => {
-  if (event.persisted && checkoutBusy) {
-    checkoutBusy = false;
-    purchaseButton.removeAttribute('aria-busy');
-    setPurchaseStatus('');
-    updateSubmit();
-  }
-});
+updateAccountLink();
+window.addEventListener('pageshow', updateAccountLink);
+window.addEventListener('storage', updateAccountLink);
 
 const mobileDevice = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ||
   (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);

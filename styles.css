@@ -80,7 +80,7 @@ h1 em { font-style: normal; color: transparent; background: var(--gradient); bac
 .listen { min-width: 9.5em; border: 1px solid #ffffff36; background: #0b1118cc; font-weight: 570; }
 .listen .play-icon { width: 18px; height: 18px; }
 .listen:hover { border-color: #57eeee; background-color: #143033; }
-.trial { margin-top: 17px; font-size: 14px; color: var(--green); font-weight: 570; }
+.plan-note { margin-top: 17px; font-size: 14px; color: var(--green); font-weight: 570; }
 .player {
   --pad: clamp(20px, 2.2vw, 32px);
   min-width: 0;
@@ -302,7 +302,7 @@ footer p { font-size: 13px; }
   .stage { padding-block: 14px 56px; gap: 24px; }
   h1 { font-size: clamp(17.5px, 5.55vw, 28px); letter-spacing: -.043em; line-height: 1.16; }
   .lead { font-size: 15px; line-height: 1.52; margin: 14px auto 20px; max-width: 39ch; }
-  .trial { font-size: 13px; margin-top: 13px; }
+  .plan-note { font-size: 13px; margin-top: 13px; }
   .primary,.listen { min-height: 50px; border-radius: 10px; font-size: 14px; padding-inline: 14px; gap: 7px; }
   .player { --pad: 16px; border-radius: 17px; }
   .player-title { padding-block: 14px; }
@@ -333,7 +333,7 @@ footer p { font-size: 13px; }
 }
 @media (max-width: 380px) {
   .primary,.listen { font-size: 13px; padding-inline: 11px; gap: 5px; }
-  .trial { font-size: 12px; }
+  .plan-note { font-size: 12px; }
   .listen { min-width: 8.6em; }
   .actions { gap: 7px; }
   .player { --pad: 12px; }
@@ -349,4 +349,12 @@ footer p { font-size: 13px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *,*::before,*::after { transition: none !important; }
+}
+
+.account-link { margin-left:auto; display:flex; align-items:center; min-height:44px; font-size:15px; font-weight:580; white-space:nowrap; color:var(--cyan); }
+.account-link:hover { color:var(--green); }
+.account-link + .site-menu { margin-left:0; }
+@media (max-width: 380px) {
+  .account-link { font-size:13px; }
+  .download-page header .logo { font-size:15px; }
 }

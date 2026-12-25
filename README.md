@@ -8,7 +8,9 @@ Run `python3 -m http.server 8080` and open http://localhost:8080.
 
 ## Payments
 
-Pricing is EUR 25/month. `app.js` retains the original Supabase backend, publishable key, `create-checkout` endpoint, payment-return handling, and extends the request with billing details. The website uses the same backend and endpoints as requested. The actual checkout price is selected server-side by `STRIPE_PRICE_ID`; updating website copy does not update Stripe. The backend uses a EUR 25/month recurring Stripe Price without Stripe tax rates. Romanian invoice VAT is split internally by the backend.
+The public installers are on download.html. The subscription requires a verified SHIFT Beat account. The noindex account page handles sign-in, email confirmation, desktop activation approval, subscription status and the return from Stripe. Only the authenticated account page requests monthly checkout. The backend selects the Stripe Price and authenticates the account. Browser storage contains the site session and a tab-specific pending request ID. Desktop activation tokens stay with the native app.
+
+Before deploying, coordinate the backend and native activation changes and add https://shift-beat.com/account.html to the Supabase Auth redirect allowlist. See the backend NATIVE-ACTIVATION.md guide.
 
 ## Release download
 
@@ -18,7 +20,7 @@ The download button uses `https://github.com/davidparaschiv/shiftbeat-only-web/r
 
 Server-rendered static HTML, page titles/descriptions, canonical URLs, Open Graph/Twitter sharing, SoftwareApplication structured data, robots.txt, sitemap.xml and llms.txt all describe SHIFT Beat. The canonical domain is shift-beat.com (CNAME).
 
-The final public origin is **https://shift-beat.com**. HTTP and www variants redirect there through GitHub Pages, with HTTPS enforced. Home is canonical at `/`; Terms is canonical at `/terms.html`. Home links use `/` rather than the duplicate `/index.html` URL. `robots.txt` allows all public pages and rendering resources and declares the absolute sitemap URL. The XML sitemap uses the standard namespace and lists the two indexable pages (SHIFT Beat home and Terms), with no anchors, external URLs, `lastmod`, `priority` or `changefreq`.
+The final public origin is **https://shift-beat.com**. HTTP and www variants redirect there through GitHub Pages, with HTTPS enforced. Home is canonical at `/`; Terms is canonical at `/terms.html`. Home links use `/` rather than the duplicate `/index.html` URL. `robots.txt` allows all public pages and rendering resources and declares the absolute sitemap URL. The XML sitemap uses the standard namespace and lists the four public pages (home, download, algorithm and Terms), with no anchors, external URLs, `lastmod`, `priority` or `changefreq`.
 
 Run `python3 scripts/check_indexing.py` before publication. `deploy.sh` runs this check both on the source and the packaged site, and includes `robots.txt`, `sitemap.xml` and `CNAME` at the published root. Python 3 is required for these checks. After the GitHub Pages build completes, run `python3 scripts/check_indexing.py --live`: this checks GET and HEAD, exact release contents, HTTP 200, MIME types (`text/plain` for robots and `application/xml` for the sitemap), no blocking response headers, and HTTP/www redirects preserving page paths. Hosting response headers are controlled by GitHub Pages; no unsupported `_headers` or server configuration file is added.
 

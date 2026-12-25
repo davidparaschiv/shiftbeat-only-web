@@ -1,3 +1,9 @@
+## 2026-12-25 — Accounts and desktop activation
+
+- Added responsive registration, sign-in, email verification, resend, sign-out, session renewal, subscription status and browser approval of desktop activation. The account page is excluded from indexing and included in the deployment file list.
+- Kept downloads public and moved €25 monthly checkout behind verified sign-in. Stripe returns refresh the server status. Updated Terms, structured pricing, descriptions and llms.txt. Removed trial promotion and the public management button.
+- Checked the mobile and desktop layouts in local Chrome, including 320px width. Verified the account flow in Chrome using mocked responses. Local indexing checks passed. No live provider requests or deployment.
+
 ## 2026-12-20 — Trial and transition preview
 
 - Added a playable ten-second Loop Build demo with synchronized seeking, cover art and the match score.
