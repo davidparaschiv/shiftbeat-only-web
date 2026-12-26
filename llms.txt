@@ -1,6 +1,6 @@
 # SHIFT Beat
 
-> SHIFT Beat is an AI DJ transition generator for Mac and Windows. It helps DJs discover ways to mix tracks they already own by finding entry and exit hot cues in their local music library.
+> SHIFT Beat is a DJ app for Mac and Windows. It uses AI to match tracks in a local music library and suggest where to mix out of one track and into the next. DJs can preview the transition with effects and export entry and exit hot cues and playlist metadata to Serato or rekordbox.
 
 SHIFT Beat analyzes music on the user's computer. GPU acceleration is available on supported Macs. The app runs on macOS 15 or later (Apple silicon or Intel) and Windows 10 or later (x64).
 
