@@ -2,7 +2,7 @@
 
 > SHIFT Beat is a DJ app for Mac and Windows. It uses AI to match tracks in a local music library and suggest where to mix out of one track and into the next. DJs can preview the transition with effects and export entry and exit hot cues and playlist metadata to Serato or rekordbox.
 
-SHIFT Beat analyzes music on the user's computer. GPU acceleration is available on supported Macs. The app runs on macOS 15 or later (Apple silicon or Intel) and Windows 10 or later (x64).
+SHIFT Beat does not collect music or send track data to its servers. All music analysis runs locally on the user's computer. GPU acceleration is available on supported Macs. The app runs on macOS 15 or later (Apple silicon or Intel) and Windows 10 or later (x64).
 
 Installers are public. Using the app requires a verified account and a €25 monthly subscription for one computer. Start activation in the desktop app and approve it on the website. Deactivate the current computer before moving to another. Support can help if the previous computer is unavailable. Subscribers can cancel anytime.
 
@@ -20,5 +20,8 @@ Installers are public. Using the app requires a verified account and a €25 mon
 - [Mac installer](https://github.com/davidparaschiv/shiftbeat-only-web/releases/latest/download/SHIFT-Beat-0.5.0.dmg)
 - [Windows x64 installer](https://github.com/davidparaschiv/shiftbeat-only-web/releases/latest/download/SHIFT-Beat-Windows-10-11-x64.msi)
 - [Monthly subscription](https://shift-beat.com/download.html#pricing): Subscribe to SHIFT Beat for €25 per month.
-- [Terms of Service](https://shift-beat.com/terms.html): Licensing, billing, cancellation and compatibility.
+- [Terms of Service](https://shift-beat.com/terms.html): Verified accounts, one-computer activation, automatic monthly renewal, cancellation, system requirements and company details.
+- [Device activation](https://shift-beat.com/terms.html#activation): Check that the codes on your computer and in your browser match before approving activation.
+- [Cancellation](https://shift-beat.com/terms.html#cancellation): Cancel in the Stripe customer portal before the next billing date. Uninstalling or deactivating the app does not cancel the subscription.
+- [Privacy Policy](https://shift-beat.com/privacy.html): Local music analysis, account and payment information, service providers, retention and privacy rights.
 - [Support](mailto:support@shift-beat.com)

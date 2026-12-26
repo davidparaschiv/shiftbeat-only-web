@@ -41,6 +41,7 @@
 .account-action:hover { filter:brightness(1.09); }
 .account-card button:disabled { cursor:wait; opacity:.62; }
 #switch { border-top:1px solid var(--line); padding-top:21px; margin-top:24px; font-size:14px; }
+#credentials small a { color:var(--cyan); text-decoration:underline; text-underline-offset:3px; }
 #switch a,.text-action,#refresh { font-weight:570; color:var(--cyan); }
 .text-action,.member-actions button { min-height:44px; margin-top:10px; }
 .account-card a:not(.account-action):hover,.member-actions button:hover,.text-action:hover { text-decoration:underline; text-underline-offset:3px; }

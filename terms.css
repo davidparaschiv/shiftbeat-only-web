@@ -47,36 +47,3 @@ footer a:hover,footer a:focus-visible { color:var(--cyan); outline:none; }
 .algorithm-flow img { display:block; width:100%; height:auto; }
 .algorithm-modes { display:grid; gap:0; margin:24px 0 0; padding:0 var(--algorithm-inset) 14px; list-style:none; }
 .algorithm-modes li { padding:16px 0; border-top:1px solid var(--line); color:#b5c3cc; font-size:16px; line-height:1.65; }
-
-@font-face {
-  font-family: Inter;
-  src: url("assets/inter-latin.woff2") format("woff2");
-  font-weight: 400 850;
-  font-display: swap;
-}
-.site-footer {
-  --cyan: #3fe9fc;
-  width: min(1240px, 88%);
-  min-height: 105px;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  gap: 28px;
-  color: #a4afbe;
-  font: 400 14px/1.5 Inter, system-ui, sans-serif;
-}
-.site-footer a { color: inherit; }
-.site-footer .logo { justify-self: start; gap: 10px; font-size: 17px; font-weight: 760; letter-spacing: -.05em; color: #f6f9fc; }
-.site-footer .logo b { font-weight: inherit; }
-.site-footer .logo img { width: 32px; height: 32px; border-radius: 23%; }
-.site-footer p { justify-self: end; color: inherit; font-size: 13px; }
-.site-footer a:hover { color: var(--cyan); }
-.site-footer a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }
-@media (max-width: 1150px) {
-  .site-footer { width: 92%; }
-}
-@media (max-width: 740px) {
-  .site-footer { grid-template-columns: 1fr; gap: 14px; padding-block: 28px; }
-  .site-footer .logo, .site-footer p { width: 100%; justify-content: center; }
-  .site-footer .logo { gap: 6px; font-size: 18px; }
-  .site-footer .logo img { width: 35px; height: 35px; }
-}
