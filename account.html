@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://mjksxhimhginciznfksv.supabase.co; base-uri 'none'; object-src 'none'; form-action 'none'" />
+    <meta name="robots" content="noindex,follow" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#060b0f" />
+    <title>Account | SHIFT Beat</title>
+    <link rel="canonical" href="https://shift-beat.com/account.html" />
+    <link rel="icon" href="favicon.png" />
+    <link rel="preload" href="assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="styles.css?v=accounts-1" />
+    <link rel="stylesheet" href="account.css" />
+    <script defer src="site.js?v=accounts-1"></script>
+    <script defer src="account.js?v=checkout-return-2"></script>
+  </head>
+  <body class="account-page">
+    <a class="skip-link" href="#account">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="logo" href="./" aria-label="SHIFT Beat home">
+          <img src="assets/shiftbeat-icon.png" alt="" width="42" height="42" />
+          <span>SHIFT <b>Beat</b></span>
+        </a>
+        <details class="site-menu">
+          <summary id="menu-button" aria-label="Menu" aria-controls="navigation">
+            <span>Menu</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          </summary>
+          <nav id="navigation" aria-label="Primary">
+            <a href="./">Home</a>
+            <a href="./#features">Features</a>
+            <a href="algorithm.html">Our algorithm</a>
+            <a href="download.html">Download</a>
+          </nav>
+        </details>
+      </div>
+    </header>
+
+    <main id="account">
+      <section class="account-card" aria-labelledby="account-title">
+        <div class="account-mark" aria-hidden="true">
+          <img src="assets/shiftbeat-icon.png" width="62" height="62" alt="" />
+        </div>
+        <h1 id="account-title" tabindex="-1">SHIFT Beat account</h1>
+        <p id="intro"></p>
+        <noscript>Enable JavaScript to sign in to SHIFT Beat.</noscript>
+        <div id="activation" hidden>
+          <h2>Activate this computer</h2>
+          <p>Only continue if you started activation in SHIFT Beat and the code matches the one in your app.</p>
+          <strong id="user-code"></strong>
+          <button type="button" class="account-action" id="approve" hidden>Activate SHIFT Beat</button>
+          <button type="button" class="text-action" id="dismiss">Cancel activation</button>
+        </div>
+        <form id="credentials" method="post" hidden>
+          <div class="names" hidden>
+            <label>First name<input name="firstname" maxlength="100" autocomplete="given-name" required /></label>
+            <label>Last name<input name="lastname" maxlength="100" autocomplete="family-name" required /></label>
+          </div>
+          <label>Email address<input name="email" type="email" maxlength="254" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false" required /></label>
+          <label id="password-label">Password
+            <span class="password-control">
+              <input name="password" type="password" autocomplete="current-password" required />
+              <button id="reveal" type="button" aria-label="Show password" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.7-7 10-7 10 7 10 7-3.7 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path id="slash" d="M3 3l18 18"/></svg>
+              </button>
+            </span>
+            <small id="password-hint" hidden>Use at least 12 characters.</small>
+          </label>
+          <button class="account-action" type="submit" id="submit-account">Sign in</button>
+        </form>
+        <div id="confirmation" hidden>
+          <button type="button" class="account-action" id="back-login">Continue to sign in</button>
+          <button type="button" class="text-action" id="resend">Resend verification email</button>
+        </div>
+        <div id="member" hidden>
+          <div id="membership" hidden>
+            <div class="plan-row"><h2>Monthly subscription</h2><span id="status-pill"></span></div>
+            <p id="price" hidden><strong>€25</strong> per month</p>
+            <p id="plan-copy"></p>
+            <a class="account-action" href="download.html" id="get-app" hidden>Download SHIFT Beat</a>
+            <div id="checkout" hidden>
+              <button class="account-action" id="subscribe" type="button">Subscribe</button>
+              <img src="assets/powered-by-stripe.svg" alt="Powered by Stripe" width="150" height="34" />
+            </div>
+            <p class="terms-note"><a href="terms.html#cancellation">Billing and cancellation</a></p>
+          </div>
+          <div class="member-actions"><button type="button" id="refresh">Refresh status</button><button type="button" id="logout">Sign out</button></div>
+        </div>
+        <p id="notice" role="status" aria-live="polite"></p>
+        <p id="switch" hidden><span></span> <a href="account.html?mode=register">Create account</a></p>
+      </section>
+    </main>
+    <footer class="wrap">
+      <a class="logo" href="./"><img src="assets/shiftbeat-icon.png" alt="" width="32" height="32"/><span>SHIFT <b>Beat</b></span></a>
+      <a href="mailto:support@shift-beat.com">support@shift-beat.com</a>
+      <a href="terms.html">Terms</a>
+      <p>© <span id="year"></span> SHIFT Beat</p>
+    </footer>
+  </body>
+</html>

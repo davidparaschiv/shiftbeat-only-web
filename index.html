@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Find DJ transition points with AI, preview mixes with effects, and sync hot cues and playlists to Serato or rekordbox. Subscription required at €25/month." />
+    <meta name="theme-color" content="#060b0f" />
+    <title>SHIFT Beat | AI DJ Transition Generator for Mac and Windows</title>
+    <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
+    <link rel="apple-touch-icon" href="assets/shiftbeat-icon.png" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://shift-beat.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SHIFT Beat" />
+    <meta property="og:title" content="SHIFT Beat | AI DJ Transition Generator for Mac and Windows" />
+    <meta property="og:description" content="Find DJ transition points with AI, preview mixes with effects, and sync hot cues and playlists to Serato or rekordbox. Subscription required at €25/month." />
+    <meta property="og:url" content="https://shift-beat.com/" />
+    <meta property="og:image" content="https://shift-beat.com/assets/social-card-desktop.png" />
+    <meta property="og:image:width" content="1731" />
+    <meta property="og:image:height" content="909" />
+    <meta property="og:image:alt" content="SHIFT Beat — offline DJ transition analysis for Mac and Windows" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SHIFT Beat | AI DJ Transition Generator for Mac and Windows" />
+    <meta name="twitter:description" content="Find DJ transition points with AI, preview mixes with effects, and sync hot cues and playlists to Serato or rekordbox. Subscription required at €25/month." />
+    <meta name="twitter:image" content="https://shift-beat.com/assets/social-card-desktop.png" />
+    <meta name="twitter:image:alt" content="SHIFT Beat — offline DJ transition analysis for Mac and Windows" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "SHIFT Beat",
+        "url": "https://shift-beat.com/",
+        "operatingSystem": ["macOS 15 or newer (Apple silicon or Intel)", "Windows 10 or newer (x64)"],
+        "downloadUrl": [
+          "https://github.com/davidparaschiv/shiftbeat-only-web/releases/latest/download/SHIFT-Beat-0.5.0.dmg",
+          "https://github.com/davidparaschiv/shiftbeat-only-web/releases/latest/download/SHIFT-Beat-Windows-10-11-x64.msi"
+        ],
+        "applicationCategory": "MultimediaApplication",
+        "applicationSubCategory": "DJ transition generator",
+        "description": "SHIFT Beat uses AI to find DJ transition points in your local music library. It supports GPU acceleration on compatible Macs. Preview mixes with effects and export hot cues and playlists to Serato or rekordbox. Use SHIFT Beat on one computer with a verified account and a €25 monthly subscription.",
+        "image": "https://shift-beat.com/assets/shiftbeat-icon.png",
+        "screenshot": [
+          "https://shift-beat.com/assets/app-transitions.webp",
+          "https://shift-beat.com/assets/app-library.webp",
+          "https://shift-beat.com/assets/app-saved-library.webp",
+          "https://shift-beat.com/assets/app-export.webp"
+        ],
+        "license": "https://shift-beat.com/terms.html",
+        "isAccessibleForFree": false,
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Monthly subscription",
+            "url": "https://shift-beat.com/download.html#pricing",
+            "price": "25",
+            "priceCurrency": "EUR",
+            "description": "€25 per month for one computer. Cancel anytime."
+          }
+        ],
+        "featureList": [
+          "Detect entry and exit hot cues using AI and GPU acceleration on supported Macs",
+          "Analyze local MP3, AIF/AIFF, FLAC, WAV and AAC files on your computer",
+          "Rank track matches by energy using Drop Beat, Maintain or Release Tension",
+          "Preview transitions with Bass Swap, Filter Sweep and Loop Build",
+          "Reopen saved libraries and scan only newly added tracks",
+          "Export hot cues and playlist metadata to Serato and rekordbox"
+        ],
+        "@id": "https://shift-beat.com/#app",
+        "subjectOf": {
+          "@id": "https://shift-beat.com/algorithm.html"
+        }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": "https://shift-beat.com/#website",
+        "url": "https://shift-beat.com/",
+        "name": "SHIFT Beat",
+        "inLanguage": "en",
+        "about": { "@id": "https://shift-beat.com/#app" }
+      }
+    </script>
+    <link rel="preload" href="assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="styles.css?v=accounts-1" />
+    <script src="site.js?v=accounts-1" defer></script>
+    <script src="app.js?v=accounts-1" defer></script>
+  </head>
+  <body class="home">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="logo" href="#top" aria-label="SHIFT Beat home">
+          <img src="assets/shiftbeat-icon.png" alt="" width="42" height="42" />
+          <span>SHIFT <b>Beat</b></span>
+        </a>
+        <a class="account-link" href="account.html">Sign in</a>
+        <details class="site-menu">
+          <summary id="menu-button" aria-label="Menu" aria-controls="navigation">
+            <span>Menu</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          </summary>
+          <nav id="navigation" aria-label="Primary">
+            <a href="#features">Features</a>
+            <a href="algorithm.html">Our algorithm</a>
+            <a href="download.html">Download</a>
+          </nav>
+        </details>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="headline">
+        <canvas id="ribbons" aria-hidden="true"></canvas>
+        <div class="wrap stage">
+          <div class="pitch">
+            <h1 id="headline"><span>DJ transitions generator using</span> <em>GPU-enabled AI detection engine</em></h1>
+            <p class="lead">Match tracks from your library, preview transitions with effects, and sync hot cues and playlists to Serato or rekordbox.</p>
+            <div class="actions">
+              <a class="primary" href="download.html" aria-label="Download SHIFT Beat for Mac or Windows">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+                <span>Download</span>
+              </a>
+              <button type="button" class="listen" data-play>
+                <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8Z"/></svg>
+                <span>Hear demo</span>
+              </button>
+            </div>
+            <p class="plan-note">€25/month · Subscription required</p>
+          </div>
+          <section class="player" aria-label="Audio demo">
+            <div class="player-title">
+              <h2>Transition preview</h2>
+              <span class="score">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 16v-3m5 3V9m5 7V5m5 11V2"/></svg>
+                95% match
+              </span>
+            </div>
+            <div class="tracks">
+              <div class="song">
+                <img src="assets/its-like-that.jpg" width="64" height="64" alt="" />
+                <div><h3>It’s Like That</h3><p>Alok, Run-DMC, Volkoder</p></div>
+              </div>
+              <svg class="direction" viewBox="0 0 24 24" aria-label="into"><path d="M3 12h18m-7-7 7 7-7 7"/></svg>
+              <div class="song">
+                <img src="assets/bed-shake.jpg" width="64" height="64" alt="" />
+                <div><h3>Bed Shake</h3><p>Öwnboss, Schillist</p></div>
+              </div>
+            </div>
+            <audio id="clip" src="assets/loop-build.mp3" preload="none"></audio>
+            <div class="timeline">
+              <div class="wave">
+                <svg viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="mix">
+                      <stop offset="0" stop-color="#08b8fa"/>
+                      <stop offset=".509" stop-color="#44f3ff"/>
+                      <stop offset=".51" stop-color="#19efad"/>
+                      <stop offset="1" stop-color="#7ffb85"/>
+                    </linearGradient>
+                  </defs>
+                  <path stroke="url(#mix)" stroke-width="3.3" stroke-linecap="round" d="M2 30v60 M7 35v50 M12 40v40 M17 41v38 M22 37v46 M27 37v46 M32 41v38 M37 38v44 M42 42v36 M47 36v48 M52 38v44 M57 39v42 M62 41v38 M67 42v36 M72 38v44 M77 42v36 M82 40v40 M87 42v36 M92 36v48 M97 35v50 M102 40v40 M107 40v40 M112 42v36 M117 39v42 M122 44v32 M127 43v34 M132 41v38 M137 42v36 M142 46v28 M147 48v24 M152 48v24 M157 50v20 M162 52v16 M167 53v14 M172 54v12 M177 55v10 M182 49v22 M187 52v16 M192 49v22 M197 51v18 M202 50v20 M207 56v8 M212 57v6 M217 57v6 M222 58v4 M227 58v4 M232 58v4 M237 58v4 M242 58v4 M247 58v4 M252 57v6 M257 53v14 M262 54v12 M267 57v6 M272 58v4 M277 55v10 M282 51v18 M287 53v14 M292 54v12 M297 52v16 M302 51v18 M307 49v22 M312 56v8 M317 56v8 M322 45v30 M327 42v36 M332 48v24 M337 49v22 M342 49v22 M347 50v20 M352 51v18 M357 54v12 M362 55v10 M367 54v12 M372 41v38 M377 48v24 M382 49v22 M387 49v22 M392 50v20 M397 51v18 M402 53v14 M407 55v10 M412 55v10 M417 43v34 M422 47v26 M427 49v22 M432 49v22 M437 50v20 M442 44v32 M447 49v22 M452 50v20 M457 50v20 M462 49v22 M467 46v28 M472 50v20 M477 45v30 M482 50v20 M487 46v28 M492 49v22 M497 48v24 M502 47v26 M507 50v20 M512 15v90 M517 9v102 M522 7v106 M527 19v82 M532 39v42 M537 34v52 M542 34v52 M547 36v48 M552 38v44 M557 22v76 M562 12v96 M567 9v102 M572 19v82 M577 29v62 M582 34v52 M587 38v44 M592 38v44 M597 39v42 M602 28v64 M607 8v104 M612 6v108 M617 16v88 M622 29v62 M627 33v54 M632 34v52 M637 34v52 M642 34v52 M647 35v50 M652 11v98 M657 12v96 M662 11v98 M667 26v68 M672 39v42 M677 36v48 M682 37v46 M687 40v40 M692 43v34 M697 14v92 M702 7v106 M707 4v112 M712 25v70 M717 43v34 M722 36v48 M727 38v44 M732 39v42 M737 41v38 M742 19v82 M747 13v94 M752 6v108 M757 19v82 M762 43v34 M767 31v58 M772 37v46 M777 39v42 M782 42v36 M787 26v68 M792 7v106 M797 7v106 M802 19v82 M807 29v62 M812 31v58 M817 33v54 M822 35v50 M827 35v50 M832 33v54 M837 12v96 M842 11v98 M847 11v98 M852 28v64 M857 37v46 M862 35v50 M867 35v50 M872 38v44 M877 41v38 M882 10v100 M887 8v104 M892 6v108 M897 26v68 M902 43v34 M907 38v44 M912 40v40 M917 40v40 M922 42v36 M927 16v88 M932 12v96 M937 7v106 M942 24v72 M947 32v56 M952 35v50 M957 41v38 M962 39v42 M967 42v36 M972 23v74 M977 10v100 M982 5v110 M987 21v78 M992 30v60 M997 34v52"/>
+                </svg>
+                <div class="played"></div>
+                <div class="cue"><span>OUT / IN</span></div>
+                <input type="range" min="0" max="10" step=".01" value="0" id="seek" aria-label="Seek in transition preview" />
+              </div>
+            </div>
+            <div class="transport">
+              <button type="button" class="play" data-play aria-label="Play transition">
+                <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8Z"/></svg>
+              </button>
+              <div class="clock"><span id="elapsed">0:00</span> / 0:10</div>
+              <div class="effect"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 2 4 4-4 4M19 6H8a5 5 0 0 0-5 5m6 11-4-4 4-4m-4 4h11a5 5 0 0 0 5-5"/></svg>Loop Build</div>
+              <button type="button" id="mute" aria-label="Mute demo">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="volume" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="muted" d="m16 9 6 6m0-6-6 6"/></svg>
+              </button>
+            </div>
+            <p id="audio-error" role="status"></p>
+          </section>
+        </div>
+      </section>
+
+      <div class="compatibility">
+        <div class="wrap">
+          <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+            <p>macOS 15+<small>Windows 10+ (x64)</small></p></div>
+          <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3M9 9h6v6H9z"/></svg>
+            <p>GPU acceleration<small>On supported Macs</small></p></div>
+          <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3.5 5v6c0 5 4.5 9 8.5 11 4-2 8.5-6 8.5-11V5zM8 12l3 3 5-6"/></svg>
+            <p>Local analysis<small>Your music stays on your computer</small></p></div>
+          <div class="integrations">
+            <span><img src="assets/serato.png" alt="" width="28" height="28"/>Serato</span>
+            <span><img src="assets/rekordbox.png" alt="" width="26" height="26"/>rekordbox</span>
+          </div>
+        </div>
+      </div>
+
+      <section class="mission" id="mission" aria-labelledby="mission-title">
+        <img src="assets/mission.webp" alt="" loading="lazy" decoding="async" />
+        <div class="mission-copy">
+          <h2 id="mission-title">Our mission</h2>
+          <p>We built SHIFT Beat to help DJs hear new connections between tracks they know by heart. We find the cue points. You decide what the room needs next.</p>
+        </div>
+      </section>
+
+      <hr aria-hidden="true" />
+      <section class="wrap features" id="features" aria-labelledby="features-title">
+        <h2 id="features-title">Features</h2>
+        <div class="feature-grid">
+          <article>
+            <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 13h3l2-5 3 10 3-10 2 5h3"/><path class="feature-icon-accent" d="M5 5v3m14 8v3"/><circle class="feature-icon-accent" cx="5" cy="4" r="1"/><circle class="feature-icon-accent" cx="19" cy="20" r="1"/></svg></div>
+            <h3>Entry &amp; exit points</h3>
+            <p class="expanded">Find where to mix out of one track and bring in the next. Analyze MP3, AIF/AIFF, FLAC, WAV, and AAC files.</p>
+            <p class="compact">Find the hot cues for your next transition.</p>
+          </article>
+          <article>
+            <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V4m0 16h16"/><path class="feature-icon-accent" d="m7 15 4-5 3 2 5-6m-4 0h4v4"/></svg></div>
+            <h3>Match by energy</h3>
+            <p class="expanded">Choose whether to build, maintain, or release tension, then browse ranked matches from your library.</p>
+            <p class="compact">Build, maintain or release tension.</p>
+          </article>
+          <article>
+            <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h6m4 0h6M4 12h10m4 0h2M4 17h3m4 0h9"/><circle class="feature-icon-accent" cx="12" cy="7" r="2"/><circle class="feature-icon-accent" cx="16" cy="12" r="2"/><circle class="feature-icon-accent" cx="9" cy="17" r="2"/></svg></div>
+            <h3><span class="expanded">Preview with Effects</span><span class="compact">Preview effects</span></h3>
+            <p class="expanded">Hear how Bass Swap, Filter Sweep, and Loop Build sound on a transition before you play it live.</p>
+            <p class="compact">Try Bass Swap, Filter Sweep or Loop Build.</p>
+          </article>
+          <article>
+            <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11 5H5v14h14v-6M8 9h3m-3 4h3m-3 3h7"/><path class="feature-icon-accent" d="M15 5h5v5m0-5-7 7"/></svg></div>
+            <h3>Save &amp; export</h3>
+            <p class="expanded">Reuse your analyzed library and export hotcues and playlist metadata to Serato and rekordbox.</p>
+            <p class="compact">Export to Serato or rekordbox.</p>
+          </article>
+        </div>
+      </section>
+
+      <hr aria-hidden="true" />
+      <section class="wrap gallery" aria-labelledby="gallery-title">
+        <h2 id="gallery-title">See SHIFT Beat in action</h2>
+        <div class="tour">
+          <div class="steps">
+            <button type="button" aria-pressed="true" data-shot="transitions">
+              <strong>Find your next track</strong>
+              <span>Choose Drop Beat, Maintain or Release Tension. Compare ranked matches and hear the mix with effects.</span>
+            </button>
+            <button type="button" aria-pressed="false" data-shot="library">
+              <strong>Analyze your library</strong>
+              <span>Choose a folder of MP3, AIF/AIFF, FLAC, WAV or AAC files. SHIFT Beat finds the beats and transition points.</span>
+            </button>
+            <button type="button" aria-pressed="false" data-shot="saved-library">
+              <strong>Pick up where you left off</strong>
+              <span>Reopen a saved library or scan just the tracks you’ve added.</span>
+            </button>
+            <button type="button" aria-pressed="false" data-shot="export" id="playlist-export">
+              <strong>Sync your set</strong>
+              <span>Take your playlist and hot cues into Serato or rekordbox.</span>
+            </button>
+          </div>
+          <div class="screenshot">
+            <img id="shot" src="assets/app-transitions.webp" width="2830" height="1538" alt="Ranked track matches with cue times and a preview button" loading="lazy" />
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <a class="logo" href="#top"><img src="assets/shiftbeat-icon.png" alt="" width="32" height="32"/><span>SHIFT <b>Beat</b></span></a>
+      <a href="mailto:support@shift-beat.com">support@shift-beat.com</a>
+      <a href="download.html">Download</a>
+      <a href="terms.html">Terms</a>
+      <p>© <span id="year"></span> SHIFT Beat</p>
+    </footer>
+  </body>
+</html>
