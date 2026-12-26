@@ -11,13 +11,6 @@
   font-size: clamp(32px, 4.3vw, 58px);
   line-height: 1.1;
 }
-.terms-heading h1 span {
-  display: inline;
-  background: var(--gradient);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-}
 .terms-heading p {
   margin-top: 18px;
   max-width: 67ch;
