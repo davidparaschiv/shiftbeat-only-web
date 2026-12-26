@@ -17,7 +17,7 @@ Installers are public. Using the app requires a verified account and a €25 mon
 ## Downloads and support
 
 - [Downloads](https://shift-beat.com/download.html): Get the latest installer for Mac or Windows.
-- [Mac installer](https://github.com/davidparaschiv/shiftbeat-only-web/releases/latest/download/SHIFT.Beat.dmg)
+- [Mac installer](https://github.com/davidparaschiv/shiftbeat-only-web/releases/latest/download/SHIFT-Beat-0.5.0.dmg)
 - [Windows x64 installer](https://github.com/davidparaschiv/shiftbeat-only-web/releases/latest/download/SHIFT-Beat-Windows-10-11-x64.msi)
 - [Monthly subscription](https://shift-beat.com/download.html#pricing): Subscribe to SHIFT Beat for €25 per month.
 - [Terms of Service](https://shift-beat.com/terms.html): Licensing, billing, cancellation and compatibility.

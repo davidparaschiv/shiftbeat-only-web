@@ -14,7 +14,7 @@ Before deploying, coordinate the backend and native activation changes and add h
 
 ## Release download
 
-The download button uses `https://github.com/davidparaschiv/shiftbeat-only-web/releases/latest/download/SHIFT.Beat.dmg`. Upload the installer as **SHIFT.Beat.dmg** on every release and publish it as the latest stable release. Create a release at https://github.com/davidparaschiv/shiftbeat-only-web/releases/new. See downloads/README.md.
+The download button uses `https://github.com/davidparaschiv/shiftbeat-only-web/releases/latest/download/SHIFT-Beat-0.5.0.dmg`. Upload the installer as **SHIFT-Beat-0.5.0.dmg** on every release and publish it as the latest stable release. Create a release at https://github.com/davidparaschiv/shiftbeat-only-web/releases/new. See downloads/README.md.
 
 ## SEO
 
