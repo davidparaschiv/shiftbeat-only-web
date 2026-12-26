@@ -138,6 +138,13 @@
     try {
       const headers = { apikey: supabasePublishableKey, 'Content-Type': 'application/json' };
       if (bearer) headers.Authorization = 'Bearer ' + bearer;
+      // Measurement is optional. Do not wait for configuration, a tag or a network call.
+      if (path === '/functions/v1/login' || path === '/functions/v1/create-checkout') {
+        try {
+          const advertising = window.shiftBeatAdContext?.();
+          if (advertising) body = {...body, advertising};
+        } catch { /* Continue without attribution. */ }
+      }
       const response = await fetch(supabaseUrl + path, {
         method: 'POST', headers, body: JSON.stringify(body), cache: 'no-store',
         redirect: 'error', signal: controller.signal,

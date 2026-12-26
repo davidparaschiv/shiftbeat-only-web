@@ -23,5 +23,5 @@ Installers are public. Using the app requires a verified account and a €25 mon
 - [Terms of Service](https://shift-beat.com/terms.html): Verified accounts, one-computer activation, automatic monthly renewal, cancellation, system requirements and company details.
 - [Device activation](https://shift-beat.com/terms.html#activation): Check that the codes on your computer and in your browser match before approving activation.
 - [Cancellation](https://shift-beat.com/terms.html#cancellation): Cancel in the Stripe customer portal before the next billing date. Uninstalling or deactivating the app does not cancel the subscription.
-- [Privacy Policy](https://shift-beat.com/privacy.html): Music and track data stay on your computer. The policy covers account, activation and billing data, retention and how to exercise your privacy rights.
+- [Privacy Policy](https://shift-beat.com/privacy.html): Music and track data stay on your computer. The policy covers account, activation and billing data, optional advertising measurement, retention and how to exercise your privacy rights.
 - [Support](mailto:support@shift-beat.com)

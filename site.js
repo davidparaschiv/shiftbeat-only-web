@@ -43,3 +43,11 @@ if (!document.querySelector('#account')) {
     location.replace('account.html?payment=' + payment);
   }
 }
+
+// Optional controls and measurement must never delay the site's own scripts.
+if (['https://shift-beat.com','https://www.shift-beat.com'].includes(location.origin)) {
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = 'advertising.js?v=1';
+  document.head.append(script);
+}

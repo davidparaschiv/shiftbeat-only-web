@@ -1,3 +1,9 @@
+## 2026-12-27 — Optional advertising measurement
+
+- Added responsive opt-in controls for the homepage and download page, including a way to change the decision. Updated the privacy notice and site summary.
+- Load the Pixel asynchronously after consent on public landing pages only. Account pages keep their existing content security policy and send optional attribution to SHIFT Beat during sign-in and checkout. Shared download links stay clean.
+- Reviewed mobile portrait, landscape and desktop layouts in local Chrome with simulated configuration. Checked JavaScript and deployment script syntax, indexing and whitespace. No new tests or live provider requests.
+
 ## 2026-12-25 — Accounts and desktop activation
 
 - Show a cancellation notice once. Only a successful Checkout return starts payment confirmation polling. An existing subscription triggers an account check and allows a fresh duplicate check through Stripe. Reproduced the stale notice and verified the retry, confirmation and account flows in Chrome with simulated responses. Local indexing and JavaScript syntax checks passed.
