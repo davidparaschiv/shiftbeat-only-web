@@ -11,7 +11,6 @@
   let activeReceipt;
   let expiryTimer;
   let banner;
-  let reopen;
 
   async function service(body) {
     const response = await fetch(supabaseUrl + '/functions/v1/advertising', {
@@ -118,7 +117,7 @@
     const value = choice();
     banner.hidden = !landing || !!value || !pixel;
     banner.querySelector('strong').textContent = 'Your privacy choices';
-    reopen.hidden = !banner.hidden;
+    if (settings) settings.hidden = false;
     clearTimeout(expiryTimer);
     if (!allowed(value)) {
       if (activeReceipt || value?.allowed === false) stop();
@@ -144,7 +143,7 @@
 
   function decide(accept) {
     const previous = choice();
-    if (accept && allowed(previous)) { banner.hidden = true; reopen.hidden = false; return; }
+    if (accept && allowed(previous)) { banner.hidden = true; return; }
     const next = {version:1, time:Date.now(), allowed:accept};
     if (accept) Object.assign(next, {pixel, receipt:crypto.randomUUID()});
     try { localStorage.setItem(key, JSON.stringify(next)); }
@@ -156,7 +155,7 @@
     }
     if (previous?.receipt) withdraw(previous.receipt);
     if (pixel) update();
-    else { banner.hidden = true; reopen.hidden = true; }
+    else { banner.hidden = true; if (settings) settings.hidden = true; }
   }
 
   function controls() {
@@ -178,13 +177,7 @@
       if (button === accept && !pixel) { banner.hidden = true; return; }
       try { decide(button === accept); } catch { banner.hidden = true; }
     });
-    reopen = settings || document.createElement('button');
-    if (!settings) {
-      reopen.className = 'privacy-settings';
-      reopen.textContent = 'Privacy choices';
-      document.body.append(reopen);
-    }
-    reopen.addEventListener('click', () => {
+    settings?.addEventListener('click', () => {
       document.body.append(banner);
       banner.classList.add('reopened');
       const current = choice();
