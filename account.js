@@ -139,7 +139,7 @@
       const headers = { apikey: supabasePublishableKey, 'Content-Type': 'application/json' };
       if (bearer) headers.Authorization = 'Bearer ' + bearer;
       // Measurement is optional. Do not wait for configuration, a tag or a network call.
-      if (path === '/functions/v1/login' || path === '/functions/v1/create-checkout') {
+      if (path === '/functions/v1/register' || path === '/functions/v1/create-checkout') {
         try {
           const advertising = window.shiftBeatAdContext?.();
           if (advertising) body = {...body, advertising};
