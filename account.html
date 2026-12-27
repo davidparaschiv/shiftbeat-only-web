@@ -12,9 +12,9 @@
     <link rel="icon" href="favicon.png" />
     <link rel="preload" href="assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css?v=accounts-1" />
-    <link rel="stylesheet" href="account.css?v=privacy-1" />
+    <link rel="stylesheet" href="account.css?v=location-1" />
     <script defer src="site.js?v=privacy-3"></script>
-    <script defer src="account.js?v=ad-consent-2"></script>
+    <script defer src="account.js?v=location-1"></script>
   </head>
   <body class="account-page">
     <a class="skip-link" href="#account">Skip to content</a>
@@ -60,6 +60,15 @@
             <label>First name<input name="firstname" maxlength="100" autocomplete="given-name" required /></label>
             <label>Last name<input name="lastname" maxlength="100" autocomplete="family-name" required /></label>
           </div>
+          <div class="location" hidden>
+            <label>Country
+              <select name="country" autocomplete="billing country" required disabled>
+                <option value="">Select country</option>
+              </select>
+            </label>
+            <label>City<input name="city" maxlength="100" autocomplete="billing address-level2" required disabled /></label>
+            <button type="button" class="text-action" id="retry-countries" hidden>Retry loading countries</button>
+          </div>
           <label>Email address<input name="email" type="email" maxlength="254" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false" required /></label>
           <label id="password-label">Password
             <span class="password-control">
@@ -85,6 +94,7 @@
             <a class="account-action" href="download.html" id="get-app" hidden>Download SHIFT Beat</a>
             <div id="checkout" hidden>
               <button class="account-action" id="subscribe" type="button">Subscribe</button>
+              <p id="payment-note">Stripe processes your payment securely. We use your account details for invoicing.</p>
               <img src="assets/powered-by-stripe.svg" alt="Powered by Stripe" width="150" height="34" />
             </div>
             <p class="terms-note"><a href="terms.html#cancellation">Billing and cancellation</a></p>

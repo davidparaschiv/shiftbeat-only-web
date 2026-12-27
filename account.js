@@ -85,6 +85,32 @@
   }
   $('#reveal').addEventListener('click', () => mask(password.type === 'password'));
 
+  const country = credentials.elements.country;
+  const retryCountries = $('#retry-countries');
+  async function loadCountries() {
+    if (country.options.length > 1) return;
+    retryCountries.hidden = true;
+    country.options[0].text = 'Loading…';
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 12000);
+    try {
+      const response = await fetch(supabaseUrl + '/functions/v1/get-countries', {
+        headers: { apikey: supabasePublishableKey }, signal: controller.signal,
+      });
+      if (!response.ok) throw new Error();
+      const items = await response.json();
+      const options = items.filter(item => /^[A-Z]{2}$/.test(item.code) && item.name)
+        .map(item => new Option(item.name, item.code));
+      if (!options.length) throw new Error();
+      country.options[0].text = 'Select country';
+      country.append(...options);
+    } catch {
+      country.options[0].text = 'Unavailable';
+      retryCountries.hidden = false;
+    } finally { clearTimeout(timeout); }
+  }
+  retryCountries.addEventListener('click', loadCountries);
+
   function form(signup = false) {
     registering = signup;
     showActivation(false);
@@ -92,7 +118,9 @@
       signup ? 'Choose your email carefully. You can’t change it after verification.' :
         pending ? 'Sign in to approve your computer.' : 'View your SHIFT Beat subscription.');
     $('.names').hidden = !signup;
-    for (const input of document.querySelectorAll('.names input')) input.disabled = !signup;
+    $('.location').hidden = !signup;
+    for (const input of document.querySelectorAll('.names input, .location input, .location select')) input.disabled = !signup;
+    if (signup) loadCountries();
     password.value = '';
     mask(false);
     password.autocomplete = signup ? 'new-password' : 'current-password';
@@ -212,6 +240,8 @@
       input.email = input.email.trim();
       if (registering) {
         if (!input.firstname.trim() || !input.lastname.trim()) throw new Error('Enter your first and last names.');
+        input.city = input.city.trim().replace(/\s+/g, ' ');
+        if (!input.country || !/\p{L}/u.test(input.city)) throw new Error('Select your country and enter your city.');
         if ([...input.password].length < 12 || new TextEncoder().encode(input.password).length > 72) {
           throw new Error('Use at least 12 characters and no more than 72 UTF-8 bytes.');
         }
@@ -279,6 +309,7 @@
     $('#price').hidden = active || awaitingPayment || existingSubscription || overdue;
     $('#get-app').hidden = !active;
     $('#checkout').hidden = active || awaitingPayment;
+    $('#payment-note').hidden = existingSubscription || overdue;
     $('#subscribe').textContent = existingSubscription ? 'Check Stripe and continue' :
       overdue ? 'Resolve payment' : 'Subscribe for €25/month';
     if (active) {

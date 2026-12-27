@@ -1,3 +1,8 @@
+## 2026-12-27 — Country and city at signup
+
+- Collect the country and free-text city once on the registration form. Keep sign-in and checkout free of additional inputs. Explain payment processing near Subscribe and update Terms and Data privacy.
+- Checked layout at 320, 375, 390 and 1280 pixels in local Chrome with simulated responses. Verified registration and checkout payloads, JavaScript syntax and whitespace. No provider calls or deployment.
+
 ## 2026-12-27 — Optional advertising measurement
 
 - Allow signed-in visitors who opt in to load the Pixel on Home and Download. Keep the account page and sensitive URLs excluded.
