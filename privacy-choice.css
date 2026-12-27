@@ -1,0 +1,75 @@
+.privacy-choice {
+  position: fixed;
+  z-index: 100;
+  inset-inline: 0;
+  margin-inline: auto;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  max-height: 85svh;
+  overflow: auto;
+  border-radius: 17px;
+  border: 1px solid #87dbe044;
+  background: linear-gradient(130deg, #10232c, #0d141c 80%);
+  box-shadow: 0 12px 48px #0009;
+  color: var(--text);
+  font-size: 15px;
+  text-align: left;
+}
+.privacy-choice strong { font-weight: 650; letter-spacing: -.02em; }
+.privacy-choice p { margin: 7px 0 15px; color: #c2cdda; line-height: 1.5; font-size: 14px; }
+.privacy-choice a, .privacy-settings { color: var(--cyan); text-underline-offset: 3px; text-decoration: underline; }
+.privacy-choice div { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.privacy-choice button {
+  min-height: 44px;
+  border-radius: 10px;
+  color: #d3faff;
+  border: 1px solid #65e9fa66;
+  background: #19333e;
+  font-weight: 600;
+  font-size: 14px;
+}
+.privacy-choice button:is(:hover, :focus-visible) { background: #25505e; border-color: var(--cyan); }
+.privacy-settings { display: block; min-height: 44px; margin: 0 auto 12px; font-size: 13px; }
+.terms-card .privacy-settings { justify-self: start; margin: 0; font-size: 15px; }
+.privacy-choice a { white-space: nowrap; }
+@media (min-width: 760px) {
+  .privacy-choice {
+    width: min(890px, calc(100% - 48px));
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 230px;
+    column-gap: 26px;
+    padding: 18px 24px;
+  }
+  .privacy-choice div { grid-column: 2; grid-row: 1 / 3; align-self: center; }
+  .privacy-choice p { margin: 4px 0 0; }
+}
+@media (max-width: 759px) {
+  .privacy-choice {
+    width: min(430px, calc(100% - 24px));
+    bottom: max(12px, env(safe-area-inset-bottom));
+    padding: 16px;
+  }
+  .privacy-choice p { font-size: 13px; line-height: 1.45; margin: 5px 0 12px; }
+}
+/* Leave the primary actions reachable on short phones and in landscape. */
+@media (max-height: 640px) and (max-width: 759px) {
+  .privacy-choice { padding: 12px 14px; bottom: max(8px, env(safe-area-inset-bottom)); }
+  .privacy-choice:not(.reopened) strong { position: absolute; clip-path: inset(50%); }
+  .privacy-choice p { margin: 0 0 9px; }
+}
+@media (max-height: 460px) and (min-width: 520px) and (max-width: 759px) {
+  .privacy-choice:not(.reopened) { display: flex; align-items: center; gap: 14px; width: calc(100% - 32px); }
+  .privacy-choice p { margin: 0; }
+  .privacy-choice div { flex: 0 0 180px; }
+  .stage > .privacy-choice:not(.reopened) { max-width: none; }
+}
+/* Avoid covering signup or demo controls on small viewports. */
+.download > .privacy-choice, .stage > .privacy-choice {
+  position: static;
+  margin-top: 20px;
+  max-height: none;
+  width: min(100%, 890px);
+  grid-column: 1 / -1;
+}
+@media (max-width: 759px) {
+  .download > .privacy-choice, .stage > .privacy-choice { max-width: 430px; }
+}

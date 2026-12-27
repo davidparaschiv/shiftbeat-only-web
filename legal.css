@@ -1,0 +1,96 @@
+/* Terms and privacy share the main site's header, type, colors and footer. */
+.legal-page {
+  background: radial-gradient(ellipse 760px 480px at 75% 90px, #0b222a, transparent), var(--bg);
+}
+.legal-page .site-menu [aria-current] { background: #192630; }
+.legal-page main { padding-bottom: clamp(44px, 6vw, 80px); }
+.terms-heading { padding: clamp(38px, 5vw, 72px) 0 clamp(28px, 3.4vw, 46px); }
+.terms-heading h1 {
+  margin: 0;
+  max-width: none;
+  font-size: clamp(32px, 4.3vw, 58px);
+  line-height: 1.1;
+}
+.terms-heading p {
+  margin-top: 18px;
+  max-width: 67ch;
+  font-size: clamp(16px, 1.25vw, 18px);
+  line-height: 1.6;
+  color: #bec9d4;
+  text-wrap: pretty;
+}
+.terms-heading strong { color: var(--text); }
+.terms-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 28px;
+  margin-top: 14px;
+  font-size: 14px;
+  font-weight: 550;
+}
+.terms-links a { display: flex; align-items: center; min-height: 44px; color: var(--cyan); }
+.terms-links a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.terms-card {
+  background: linear-gradient(140deg, #101c25, #0c131b 480px);
+  border: 1px solid #ffffff20;
+  border-radius: 18px;
+}
+.terms-card section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.15fr);
+  gap: 16px clamp(36px, 5vw, 76px);
+  padding: clamp(32px, 3vw, 44px) clamp(32px, 4vw, 60px);
+  scroll-margin-top: 8px;
+  overflow-wrap: anywhere;
+}
+.terms-card section + section { border-top: 1px solid var(--line); }
+.terms-card section:first-child { border-radius: 17px 17px 0 0; }
+.terms-card section:last-child { border-radius: 0 0 17px 17px; }
+.terms-card section:target { background: #3fe9fc06; box-shadow: inset 3px 0 var(--cyan); }
+.terms-card h2 {
+  display: flex;
+  gap: .6em;
+  font-size: clamp(18px, 1.55vw, 22px);
+  font-weight: 650;
+  letter-spacing: -.03em;
+  line-height: 1.32;
+  text-wrap: balance;
+}
+.terms-card h2 span { white-space: nowrap; flex: none; color: var(--cyan); font-weight: 550; }
+.terms-card section > :not(h2) { grid-column: 2; }
+.terms-card p, .cancellation-steps { color: #bec9d4; line-height: 1.72; }
+.terms-card strong { color: var(--text); }
+.terms-card a { color: var(--cyan); text-decoration: underline; text-underline-offset: .2em; }
+.terms-card a:hover, .terms-links a:hover { color: var(--green); }
+.cancellation-steps { margin: 0; padding-left: 1.4em; }
+.cancellation-steps li { padding-left: .35em; }
+.cancellation-steps li + li { margin-top: 8px; }
+.cancellation-steps li::marker { color: var(--cyan); font-weight: 600; }
+.company-details { margin: 0; min-width: 0; }
+.company-details div {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: baseline;
+  gap: 20px;
+  line-height: 1.55;
+}
+.company-details div + div { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 16px; }
+.company-details dt { font-size: 14px; color: var(--muted); }
+.company-details dd { margin: 0; font-weight: 550; text-wrap: balance; }
+@media (min-width: 741px) {
+  .legal-page footer { display: grid; grid-template-columns: 1fr auto 1fr; }
+  .legal-page footer p { justify-self: end; }
+}
+@media (max-width: 860px) {
+  .terms-card section { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 28px clamp(18px, 5vw, 38px); }
+  .terms-card section > :not(h2) { grid-column: 1; }
+  .terms-card h2 { gap: .45em; font-size: 20px; }
+}
+@media (max-width: 600px) {
+  .terms-links { display: grid; grid-template-columns: 44% 1fr; gap: 0 8px; font-size: 13px; }
+  .terms-card p, .cancellation-steps { font-size: 15px; }
+  .company-details div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}
+@media (max-width: 380px) {
+  .legal-page header .logo { font-size: 15px; }
+}

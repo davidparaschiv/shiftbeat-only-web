@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Learn how SHIFT Beat compares beats, energy and harmonic similarity to find DJ transition hot cues for Drop Beat, Release Tension and Maintain." />
+    <meta name="theme-color" content="#06090e" />
+    <title>Our Algorithm · SHIFT Beat</title>
+    <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
+    <link rel="apple-touch-icon" href="assets/shiftbeat-icon.png" />
+    <link rel="canonical" href="https://shift-beat.com/algorithm.html" />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="SHIFT Beat" />
+    <meta property="og:title" content="How SHIFT Beat calculates your hot cues" />
+    <meta property="og:description" content="Learn how SHIFT Beat compares beats, energy and harmonic similarity to find DJ transition hot cues for Drop Beat, Release Tension and Maintain." />
+    <meta property="og:url" content="https://shift-beat.com/algorithm.html" />
+    <meta property="og:image" content="https://shift-beat.com/assets/social-card-desktop.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "@id": "https://shift-beat.com/algorithm.html",
+        "url": "https://shift-beat.com/algorithm.html",
+        "name": "How SHIFT Beat calculates your hot cues",
+        "description": "Learn how SHIFT Beat compares beats, energy and harmonic similarity to find DJ transition hot cues for Drop Beat, Release Tension and Maintain.",
+        "about": { "@id": "https://shift-beat.com/#app" }
+      }
+    </script>
+    <link rel="preload" href="assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="styles.css?v=home-footer-1" />
+    <link rel="stylesheet" href="legal.css?v=2" />
+    <link rel="stylesheet" href="algorithm.css?v=1" />
+    <script src="site.js?v=privacy-3" defer></script>
+  </head>
+  <body class="legal-page">
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="logo" href="./" aria-label="SHIFT Beat home">
+          <img src="assets/shiftbeat-icon.png" alt="" width="42" height="42" />
+          <span>SHIFT <b>Beat</b></span>
+        </a>
+        <a class="account-link" href="account.html">Sign in</a>
+        <details class="site-menu">
+          <summary id="menu-button" aria-label="Menu" aria-controls="navigation">
+            <span>Menu</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          </summary>
+          <nav id="navigation" aria-label="Primary">
+            <a href="./">Home</a>
+            <a href="algorithm.html" aria-current="page">Our algorithm</a>
+            <a href="download.html">Download</a>
+            <a href="terms.html">Terms &amp; Conditions</a>
+            <a href="privacy.html">Data privacy</a>
+          </nav>
+        </details>
+      </div>
+    </header>
+
+    <main class="wrap" id="content">
+      <section class="algorithm-intro">
+        <h1>How SHIFT Beat calculates your hot cues</h1>
+        <p>SHIFT Beat treats hot cue selection as a <strong>discrete optimization problem</strong>. It finds candidate points around downbeats and musical boundaries, then evaluates combinations of OUT and IN cues across tempo-compatible tracks.</p>
+      </section>
+
+      <div class="algorithm-detail">
+        <section>
+          <h2>Beat analysis</h2>
+          <p>Each candidate is represented by a series of <strong>beat-level feature vectors</strong> describing loudness, bass energy, and rhythmic activity. SHIFT Beat measures both the change at the handoff and how those features evolve over the following beats. This distinguishes a sustained drop from a single loud hit.</p>
+          <p>It measures <strong>harmonic similarity</strong> by comparing normalized pitch-class profiles and estimates <strong>local beat regularity</strong> from the variation in time between beats.</p>
+        </section>
+        <section>
+          <h2>Cue scoring</h2>
+          <p>Each cue pair receives a <strong>weighted score</strong> that combines those measurements with the tempo adjustment required and the quality of both cue points. The objective changes with the transition type.</p>
+        </section>
+      </div>
+
+      <figure class="algorithm-flow">
+        <img src="assets/algorithm-cue-flow.webp" width="1536" height="640" alt="Three steps: find cues at downbeats, compare aligned OUT and IN waveforms, and rank the pairs by score." />
+      </figure>
+
+      <section aria-label="Transition modes">
+        <ul class="algorithm-modes">
+          <li>
+            <svg viewBox="0 0 84 20" aria-hidden="true"><path d="M2 14h6l6-3 6 3h7l5-3 6 3h5l5-10 5 5 6-4 5 4 6-3 5 2h7"/></svg>
+            <strong>Drop Beat</strong> Rewards a strong, sustained arrival and penalizes entrances whose energy fades after the initial hit.
+          </li>
+          <li>
+            <svg viewBox="0 0 84 20" aria-hidden="true"><path d="M2 8h5l6-4 6 4h6l6-3 6 3h6l5 8 6-3 6 3 6-2 6 2h10"/></svg>
+            <strong>Release Tension</strong> Rewards a clear phrase ending and a sustained decrease in energy or rhythmic density.
+          </li>
+          <li>
+            <svg viewBox="0 0 84 20" aria-hidden="true"><path d="M2 12h6l6-6 6 6h7l6-6 6 6h6l6-6 6 6h7l6-6 6 6h6"/></svg>
+            <strong>Maintain</strong> Penalizes deviations in loudness, bass weight, and groove so the handoff keeps the same momentum.
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="wrap">
+      <a class="logo" href="./" aria-label="SHIFT Beat home"><img src="assets/shiftbeat-icon.png" alt="" width="32" height="32"/><span>SHIFT <b>Beat</b></span></a>
+      <a href="mailto:support@shift-beat.com">support@shift-beat.com</a>
+      <p>© <span id="year"></span> SHIFT Beat</p>
+    </footer>
+  </body>
+</html>
