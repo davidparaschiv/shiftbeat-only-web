@@ -62,7 +62,7 @@
 
   // Never send a page containing email verification, payment or device links.
   function safeLanding() {
-    if (!landing || hasSession() || location.hash.includes('=') || window.top !== window) return false;
+    if (!landing || location.hash.includes('=') || window.top !== window) return false;
     return [...new URLSearchParams(location.search).keys()].every(name =>
       /^(ttclid|utm_source|utm_medium|utm_campaign|utm_content|utm_term)$/.test(name));
   }

@@ -48,6 +48,6 @@ if (!document.querySelector('#account')) {
 if (['https://shift-beat.com','https://www.shift-beat.com'].includes(location.origin)) {
   const script = document.createElement('script');
   script.async = true;
-  script.src = 'advertising.js?v=1';
+  script.src = 'advertising.js?v=2';
   document.head.append(script);
 }
